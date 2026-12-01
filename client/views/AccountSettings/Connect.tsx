@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api, prewarm } from '../../api/client';
+import { adminErrorText } from '../../utils/adminText'; // 2026-12-01 10:42 +03: #1569 job 192
 
 interface Settings {
   connected: boolean;
@@ -36,8 +37,9 @@ export default function Connect() {
         body: JSON.stringify({ username: u, password: p }),
       });
       await load();
-    } catch {
-      setMsg('Could not log in. Check your API username and password.');
+    } catch (e) {
+      // 2026-12-01 10:41 +03: show the admin reason instead of a wrong password hint. #1569 job 192
+      setMsg(adminErrorText(e) ?? 'Could not log in. Check your API username and password.');
     } finally {
       setBusy(false);
     }
@@ -55,7 +57,7 @@ export default function Connect() {
       await load();
       setMsg('Reloaded · ' + new Date().toLocaleTimeString());
     } catch (e) {
-      setMsg('Reload failed: ' + String(e));
+      setMsg(adminErrorText(e) ?? 'Reload failed: ' + String(e));
     } finally {
       setReloading(false);
     }

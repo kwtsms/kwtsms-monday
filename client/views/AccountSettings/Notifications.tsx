@@ -15,11 +15,11 @@ export default function Notifications() {
     void (async () => setS(await api<any>('/api/settings').catch(() => null)))();
     void (async () => {
       try {
-        const r: any = await monday.api(`query { users { id name is_admin } }`);
+        const r: any = await monday.api(`query { users { id name kind } }`);
         const list = (r?.data?.users ?? []).map((u: any) => ({
           id: String(u.id),
           name: u.name,
-          is_admin: !!u.is_admin,
+          is_admin: u.kind === 'admin', // 2026-12-01 10:42 +03: is_admin is removed from the monday API, use kind. #1569 job 192
         }));
         setUsers(list);
       } catch {

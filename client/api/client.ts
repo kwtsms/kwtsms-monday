@@ -100,6 +100,16 @@ export async function isViewOnly(): Promise<boolean> {
   }
 }
 
+// 2026-12-01 10:41 +03: display hint only (monday context); the server decides. Used to word the Authorize banner. #1569 job 192
+export async function contextIsAdmin(): Promise<boolean> {
+  try {
+    const ctx = await monday.get('context');
+    return !!(ctx?.data?.user?.isAdmin);
+  } catch {
+    return false;
+  }
+}
+
 export function reportValueCreated(): void {
   try {
     monday.execute('valueCreatedForUser');

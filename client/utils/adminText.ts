@@ -1,0 +1,41 @@
+/*
+FILE:      client/utils/adminText.ts
+CREATED:   2026-12-01 10:40 +03
+TASK:      #1569 job 192
+AUTHOR:    Ethan (integration agent)
+WHAT:      English and Arabic texts for the admin check (read-only banner, Authorize, the two 403 codes, 503).
+WHY:       non-admins and not-yet-authorized accounts must see a plain reason, not "HTTP 403".
+USAGE:     t('readOnly'); adminErrorText(error) returns a text for a known error body, else null; isArabic() for dir.
+DEPENDS:   none (language from the browser; monday passes the user's language to the iframe)
+*/
+const TEXTS = {
+  readOnly: ['Only account admins can change kwtSMS settings.', 'فقط مدراء الحساب يمكنهم تغيير إعدادات kwtSMS.'],
+  authorizeBanner: [
+    'An account admin must authorize kwtSMS once, so the app can confirm who is an admin.',
+    'يجب أن يفوّض مدير الحساب kwtSMS مرة واحدة ليتمكن التطبيق من التحقق من المدراء.',
+  ],
+  authorize: ['Authorize', 'تفويض'],
+  askAdmin: ['Ask your account admin to authorize kwtSMS.', 'اطلب من مدير حسابك تفويض kwtSMS.'],
+  checkAgain: ['Check again', 'تحقق مرة أخرى'],
+  'admin-required': ['Only account admins can do this.', 'هذا الإجراء لمدراء الحساب فقط.'],
+  'monday-authorize-required': ['An account admin must authorize kwtSMS first.', 'يجب أن يفوّض مدير الحساب kwtSMS أولاً.'],
+  'admin-check-unavailable': ['Could not check your permissions. Try again in a moment.', 'تعذر التحقق من صلاحياتك. حاول مرة أخرى بعد قليل.'],
+} as const;
+export type TextKey = keyof typeof TEXTS;
+
+export function isArabic(): boolean {
+  return typeof navigator !== 'undefined' && /^ar/i.test(navigator.language || '');
+}
+export function t(k: TextKey): string {
+  return TEXTS[k][isArabic() ? 1 : 0];
+}
+
+/** Plain text for an ApiError that carries one of the admin-check codes, else null. */
+export function adminErrorText(e: unknown): string | null {
+  const m = (e as { serverMessage?: string } | null)?.serverMessage;
+  if (!m) return null;
+  for (const k of ['admin-required', 'monday-authorize-required', 'admin-check-unavailable'] as const) {
+    if (m.includes(`"${k}"`)) return t(k);
+  }
+  return null;
+}

@@ -31,6 +31,7 @@ import webhookRouter from './routes/webhooks/lifecycle';
 import { logPath } from './core/log-path';
 import oauthRouter from './routes/oauth';
 import settingsRouter from './routes/api/settings';
+import meRouter from './routes/api/me'; // 2026-12-01 10:16 +03: GET /api/me/role for the settings UI. #1569 job 192
 import templatesRouter from './routes/api/templates';
 import logsRouter from './routes/api/logs';
 import sendRouter from './routes/api/send';
@@ -63,6 +64,7 @@ app.use((req, res, next) => {
 app.use('/webhooks', webhookRouter);
 app.use('/oauth', oauthRouter);
 app.use('/api/settings', settingsRouter);
+app.use('/api/me', meRouter);
 app.use('/api/templates', templatesRouter);
 app.use('/api/logs', logsRouter);
 app.use('/api/send', sendRouter);

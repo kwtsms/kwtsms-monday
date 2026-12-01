@@ -8,8 +8,6 @@ WHY:       the server trusted the client; oversized or non-admin writes were acc
 USAGE:     checkMessage / checkTemplate / checkTargets return an error string or null; requireAdmin is Express middleware.
 DEPENDS:   middleware/monday-jwt (AuthedRequest types)
 */
-import type { Response, NextFunction } from 'express';
-import type { AuthedRequest } from '../middleware/monday-jwt';
 
 // kwtSMS ERR012: message over 7 pages. 7 x 153 = 1071 GSM-7 characters is the most any message may hold
 // (Unicode allows fewer, the gateway rejects those). Applied to the template text before placeholder expansion.
@@ -38,14 +36,5 @@ export function checkTargets(targets: unknown): string | null {
   return null;
 }
 
-// monday session tokens carry only account_id and user_id (docs: mondayget sessionToken), so no admin flag
-// is guaranteed. When a token DOES carry one (is_admin false, is_view_only or is_guest true) the write is
-// refused with 403. Full enforcement needs an account-level OAuth token and a me{is_admin} query.
-export function requireAdmin(req: AuthedRequest, res: Response, next: NextFunction): void {
-  const m = req.monday;
-  if (m && (m.isAdmin === false || m.isViewOnly === true || m.isGuest === true)) {
-    res.status(403).json({ error: 'admin-required' });
-    return;
-  }
-  next();
-}
+// 2026-12-01 10:12 +03: requireAdmin moved to core/admin-check (real check via the monday API, was fail-open). #1569 job 192
+export { requireAdmin, requireAdminFresh } from './admin-check';
