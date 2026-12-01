@@ -24,7 +24,7 @@ import { kvGet, kvDelete, kvList } from './index';
 import { deleteKwtCreds } from './secret-store';
 import { deleteConfig } from './config-store';
 import { cacheInvalidatePrefix } from './kv-cache';
-// 2026-12-01 10:17 +03: purge also removes the monday OAuth token, authorize nonces and cached admin verdicts. #1569 job 192
+// 2026-12-01 10:10 +03: purge also removes the monday OAuth token, authorize nonces and cached admin verdicts. #1569 job 192
 import { deleteOauth } from './oauth-store';
 import { clearAdminCache } from '../core/admin-check';
 

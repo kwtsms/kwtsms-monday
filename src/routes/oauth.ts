@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { getSecret, getEnv } from '../core/monday-env';
-// 2026-12-01 10:15 +03: the callback now checks state, exchanges the code, proves the authorizer is an account admin and
+// 2026-12-01 10:10 +03: the callback now checks state, exchanges the code, proves the authorizer is an account admin and
 // stores the token for the admin check (core/admin-check). Before: the token was thrown away. #1569 job 192
 import { consumeNonce, setOauth } from '../storage/oauth-store';
 import { MONDAY_API_URL, MONDAY_API_VERSION, TOKEN_URL, clearAdminCache } from '../core/admin-check';

@@ -36,5 +36,5 @@ export function checkTargets(targets: unknown): string | null {
   return null;
 }
 
-// 2026-12-01 10:12 +03: requireAdmin moved to core/admin-check (real check via the monday API, was fail-open). #1569 job 192
+// 2026-12-01 10:10 +03: requireAdmin moved to core/admin-check (real check via the monday API, was fail-open). #1569 job 192
 export { requireAdmin, requireAdminFresh } from './admin-check';

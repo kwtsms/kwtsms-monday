@@ -6,14 +6,14 @@ import { KwtSmsClient } from '../../core/kwtsms-client';
 // 2026-11-24 18:37 +03: F1 uninstall reuses the full purge; F7 admin-only writes and input limits. Job 120 monday review board.
 import { purgeAccount } from '../../storage/purge';
 import { requireAdmin, requireAdminFresh, MAX_NOTIF_RECIPIENTS } from '../../core/limits';
-// 2026-12-01 10:13 +03: authorize round trip, disconnect drops the OAuth token. #1569 job 192
+// 2026-12-01 10:10 +03: authorize round trip, disconnect drops the OAuth token. #1569 job 192
 import { createNonce, deleteOauth } from '../../storage/oauth-store';
 import { getEnv } from '../../core/monday-env';
 
 const router = Router();
 const client = new KwtSmsClient();
 
-// 2026-12-01 10:13 +03: start the OAuth round trip. Not admin-gated (no token exists yet); the callback refuses non-admins. #1569 job 192
+// 2026-12-01 10:10 +03: start the OAuth round trip. Not admin-gated (no token exists yet); the callback refuses non-admins. #1569 job 192
 router.post('/authorize-url', mondayAuth, async (req: AuthedRequest, res) => {
   const m = req.monday!;
   if (m.viaSigningSecret || !/^[0-9]+$/.test(m.accountId) || !/^[0-9]+$/.test(m.userId)) {
@@ -122,7 +122,7 @@ router.post('/reload', mondayAuth, requireAdmin, async (req: AuthedRequest, res)
 
 router.post('/disconnect', mondayAuth, requireAdminFresh, async (req: AuthedRequest, res) => {
   await deleteKwtCreds(req.monday!.accountId);
-  await deleteOauth(req.monday!.accountId); // 2026-12-01 10:13 +03: drop the stored monday token too. #1569 job 192
+  await deleteOauth(req.monday!.accountId); // 2026-12-01 10:10 +03: drop the stored monday token too. #1569 job 192
   const cfg = await getConfig(req.monday!.accountId);
   cfg.connected = false;
   await setConfig(req.monday!.accountId, cfg);
