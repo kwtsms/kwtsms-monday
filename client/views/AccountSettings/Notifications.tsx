@@ -19,7 +19,7 @@ export default function Notifications() {
         const list = (r?.data?.users ?? []).map((u: any) => ({
           id: String(u.id),
           name: u.name,
-          is_admin: u.kind === 'admin', // 2026-12-01 10:42 +03: is_admin is removed from the monday API, use kind. #1569 job 192
+          is_admin: u.kind === 'admin', // 2026-12-01 10:10 +03: is_admin is removed from the monday API, use kind. #1569 job 192
         }));
         setUsers(list);
       } catch {

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../../api/client';
 import ApiErrorBlock from '../../components/ApiErrorBlock';
-import { adminErrorText } from '../../utils/adminText'; // 2026-12-01 10:42 +03: #1569 job 192
+import { adminErrorText } from '../../utils/adminText'; // 2026-12-01 10:10 +03: #1569 job 192
 
 interface T { id: string; name: string; body: string; updatedAt: number; }
 
@@ -37,7 +37,7 @@ export default function Templates() {
       setBody('');
       await load();
     } catch (e) {
-      setErr(adminErrorText(e) ?? 'Add template failed: ' + String(e)); // 2026-12-01 10:41 +03: plain admin text. #1569 job 192
+      setErr(adminErrorText(e) ?? 'Add template failed: ' + String(e)); // 2026-12-01 10:10 +03: plain admin text. #1569 job 192
     } finally {
       setBusy(false);
     }

@@ -2,7 +2,7 @@
 FILE:      src/storage/oauth-store.ts
 CREATED:   2026-12-01 10:06 +03
 TASK:      #1569 job 192
-AUTHOR:    Ethan (integration agent)
+AUTHOR:    M Alhassoun
 WHAT:      Stores the account's monday OAuth token record and the single-use authorize nonces (SecureStorage).
 WHY:       the admin check calls the monday API with an OAuth token; sessions tokens cannot. The nonce binds the
            authorize round trip to the account and user who started it.

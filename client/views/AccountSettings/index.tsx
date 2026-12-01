@@ -5,7 +5,7 @@ import Templates from './Templates';
 import Logs from './Logs';
 import Notifications from './Notifications';
 import Help from './Help';
-// 2026-12-01 10:43 +03: read-only screen for non-admins, Authorize banner when the account has no token. The server
+// 2026-12-01 10:10 +03: read-only screen for non-admins, Authorize banner when the account has no token. The server
 // enforces; this only shows the state. #1569 job 192
 import { api, contextIsAdmin } from '../../api/client';
 import { t, isArabic } from '../../utils/adminText';

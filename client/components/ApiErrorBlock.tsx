@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { adminErrorText } from '../utils/adminText'; // 2026-12-01 10:42 +03: #1569 job 192
+import { adminErrorText } from '../utils/adminText'; // 2026-12-01 10:10 +03: #1569 job 192
 
 // Surface a full ApiError with a retry button. Used in list views where a
 // transient 503 / cold-start can fail the fetch and leave the table empty.
@@ -15,7 +15,7 @@ function extract(e: unknown): {
   details: Record<string, unknown>;
 } {
   const any = e as Record<string, unknown>;
-  // 2026-12-01 10:41 +03: plain text for the admin-check 403/503 codes. #1569 job 192
+  // 2026-12-01 10:10 +03: plain text for the admin-check 403/503 codes. #1569 job 192
   const summary = adminErrorText(e) ?? (any?.message as string) ?? String(e);
   const details: Record<string, unknown> = {};
   for (const k of ['status', 'path', 'method', 'attempts', 'serverMessage', 'timestamp']) {

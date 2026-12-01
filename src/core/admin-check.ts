@@ -2,7 +2,7 @@
 FILE:      src/core/admin-check.ts
 CREATED:   2026-12-01 10:10 +03
 TASK:      #1569 job 192
-AUTHOR:    Ethan (integration agent)
+AUTHOR:    M Alhassoun
 WHAT:      Real account-admin check for settings writes: asks monday (users { kind }) with the account's stored OAuth token.
 WHY:       the session token carries only account_id and user_id, so the old requireAdmin failed open.
 USAGE:     router.put('/', mondayAuth, requireAdmin, ...); requireAdminFresh skips the cache (disconnect, uninstall);
