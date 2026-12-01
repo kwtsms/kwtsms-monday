@@ -18,6 +18,8 @@ export interface MondayContext {
   isAdmin?: boolean;
   isViewOnly?: boolean;
   isGuest?: boolean;
+  // 2026-12-01 10:07 +03: set when the token was signed with the Signing Secret (recipe calls); never admin-capable. #1569 job 192
+  viaSigningSecret?: boolean;
   // 2026-11-19 22:17 +03: recipe JWTs carry the monday API token here (docs: integration-authorization); it was dropped, so runRecipe fell back to the signature JWT and every item lookup failed, #1569
   shortLivedToken?: string;
 }
@@ -76,6 +78,7 @@ export function mondayAuth(req: AuthedRequest, res: Response, next: NextFunction
       userId: String((payload as any).userId ?? dat.user_id ?? ''),
       backToUrl: (payload as any).backToUrl,
       ...roles(payload),
+      viaSigningSecret: true,
       shortLivedToken: (payload as { shortLivedToken?: string }).shortLivedToken, // 2026-11-19 22:17 +03: keep the recipe API token, #1569
     };
     runWithToken(token, () => next());
