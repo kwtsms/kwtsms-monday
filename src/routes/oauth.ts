@@ -40,18 +40,22 @@ router.get('/callback', async (req, res) => {
       res.status(502).send('token exchange failed');
       return;
     }
-    const meRes = await fetch(MONDAY_API_URL, {
+    // 2026-12-01 16:18 +03: was `me { id kind account { id } }`, which needs me:read + account:read; live v21 grants only
+    // boards:read/write, notifications:write, users:read (Developer Center, scopes locked). users(ids) needs users:read only.
+    // The new token sees only its own account's users, so a token from another account returns no user (403). #1569 job 192
+    const uRes = await fetch(MONDAY_API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: tok.access_token, 'API-Version': MONDAY_API_VERSION },
-      body: JSON.stringify({ query: '{ me { id kind account { id } } }' }),
+      body: JSON.stringify({ query: 'query($id:[ID!]){ users(ids:$id){ id kind } }', variables: { id: [nonce.userId] } }),
       signal: AbortSignal.timeout(8000),
     });
-    const me = ((await meRes.json().catch(() => null)) as { data?: { me?: { id?: unknown; kind?: string; account?: { id?: unknown } } } } | null)?.data?.me;
-    if (!meRes.ok || !me) {
+    const uj = (await uRes.json().catch(() => null)) as { data?: { users?: { id?: unknown; kind?: string }[] } } | null;
+    if (!uRes.ok || !Array.isArray(uj?.data?.users)) {
       res.status(502).send('could not verify the account');
       return;
     }
-    if (String(me.id) !== nonce.userId || String(me.account?.id) !== nonce.accountId || me.kind !== 'admin') {
+    const me = uj!.data!.users![0];
+    if (!me || String(me.id) !== nonce.userId || me.kind !== 'admin') {
       res.status(403).send('only an account admin can authorize kwtSMS');
       return;
     }
