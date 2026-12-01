@@ -7,6 +7,15 @@ import { MONDAY_API_URL, MONDAY_API_VERSION, TOKEN_URL, clearAdminCache } from '
 
 const router = Router();
 
+// 2026-12-01 21:05 +03: page shown after a good authorization (English and Arabic, no outside assets). #1569 c22796
+const DONE_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kwtSMS authorized</title></head>
+<body style="font-family:system-ui,sans-serif;background:#fff;color:#1b2330;max-width:520px;margin:60px auto;padding:0 20px;line-height:1.6">
+<h1 style="font-size:20px">Done. kwtSMS is authorized.</h1>
+<p>Close this tab, go back to kwtSMS in monday.com and press <b>Check again</b>.</p>
+<p dir="rtl" lang="ar">تم تفويض kwtSMS. أغلق هذه الصفحة وارجع إلى kwtSMS في monday.com واضغط <b>تحقق مرة أخرى</b>.</p>
+<script>setTimeout(function(){window.close()},1500)</script>
+</body></html>`;
+
 router.get('/callback', async (req, res) => {
   try {
     const code = String(req.query.code ?? '');
@@ -67,7 +76,10 @@ router.get('/callback', async (req, res) => {
       at: Date.now(),
     });
     clearAdminCache(nonce.accountId);
-    res.redirect('/views/account-settings');
+    // 2026-12-01 21:05 +03: was res.redirect('/views/account-settings'); outside monday that view has no session token and
+    // showed "invalid-token". Now a plain done page that closes itself; the settings tab's "Check again" picks up the change.
+    // Manager #968 c22796, tasks.json monday-callback-page. #1569
+    res.set('Cache-Control', 'no-store').type('html').send(DONE_PAGE);
   } catch {
     res.status(500).send('authorization failed');
   }
