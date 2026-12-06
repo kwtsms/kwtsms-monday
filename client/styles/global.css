@@ -82,6 +82,40 @@
   --t-med: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+
+/* 2026-12-06 09:18 +03: theme tokens for the monday theme (#2225). The light values are the colours used before.
+   client/theme.ts reads monday.get('context').theme (light | dark | black) and listens for changes,
+   then sets html[data-kwt-theme] (these overrides).
+   No OS prefers-color-scheme block: the app renders inside monday, which owns the mode. */
+:root {
+  --c-ink-600: #676879; --c-ctl-border: #d0d4e4; --c-code-bg: #f6f7fb; --c-accent-ink: #1a7aa8;
+  --c-danger-border: #f5b4bd; --c-warn-border: #f4d3a8; --c-notice-bg: #fff8e6; --c-hint-bg: #fff4e0;
+  --c-overlay: rgba(22, 26, 51, 0.4); --c-primary-ring: rgba(255, 162, 0, 0.15);
+  --c-on-primary: #ffffff; /* white on brand orange: same in every theme */
+  --c-chart-ok: #2e7d32; --c-chart-bad: #c62828; --c-axis: #e0e0e0; --c-chart-label: #323338;
+  --shadow-modal: 0 24px 48px rgba(22, 26, 51, 0.25); --shadow-pop: 0 6px 20px rgba(22, 26, 51, 0.1);
+}
+html[data-kwt-theme='dark'] {
+  color-scheme: dark;
+  --c-primary-soft: #3a2c12; --c-accent-soft: #16323f; --c-ink-900: #f2f3f7; --c-ink-700: #d5d7e0; --c-ink-600: #b3b6c6; --c-ink-500: #a4a7b8;
+  --c-ink-300: #565a78; --c-ink-100: #2c3153; --c-surface: #181b34; --c-surface-alt: #1f2340; --c-border: #343960;
+  --c-danger: #ff7d8d; --c-danger-soft: #3b1b26; --c-success: #4cc47a; --c-success-soft: #14301f; --c-warn: #f2a444; --c-warn-soft: #3a2a12;
+  --c-ctl-border: #454b78; --c-code-bg: #232748; --c-accent-ink: #8fd6f5; --c-danger-border: #6b2a3a; --c-warn-border: #6b4a1f;
+  --c-notice-bg: #3a3012; --c-hint-bg: #3a2a12; --c-overlay: rgba(0, 0, 0, 0.6);
+  --c-chart-ok: #4cc47a; --c-chart-bad: #ff7d8d; --c-axis: #454b78; --c-chart-label: #e4e6ee;
+  --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.5); --shadow-pop: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+html[data-kwt-theme='black'] {
+  color-scheme: dark;
+  --c-primary-soft: #2a2010; --c-accent-soft: #0f2630; --c-ink-900: #f5f5f5; --c-ink-700: #dcdcdc; --c-ink-600: #b8b8b8; --c-ink-500: #a8a8a8;
+  --c-ink-300: #555555; --c-ink-100: #262626; --c-surface: #000000; --c-surface-alt: #0d0d0d; --c-border: #2e2e2e;
+  --c-danger: #ff7d8d; --c-danger-soft: #2e1218; --c-success: #4cc47a; --c-success-soft: #0e2216; --c-warn: #f2a444; --c-warn-soft: #2a1d0a;
+  --c-ctl-border: #444444; --c-code-bg: #141414; --c-accent-ink: #8fd6f5; --c-danger-border: #5c2431; --c-warn-border: #5c4019;
+  --c-notice-bg: #2a2410; --c-hint-bg: #2a1d0a; --c-overlay: rgba(0, 0, 0, 0.75);
+  --c-chart-ok: #4cc47a; --c-chart-bad: #ff7d8d; --c-axis: #444444; --c-chart-label: #e8e8e8;
+  --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.7); --shadow-pop: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
 /* Base */
 
 *,
@@ -255,7 +289,7 @@ section:last-of-type {
 .kwt-textarea:focus {
   outline: none;
   border-color: var(--c-primary);
-  box-shadow: 0 0 0 3px rgba(255, 162, 0, 0.15);
+  box-shadow: 0 0 0 3px var(--c-primary-ring);
 }
 
 .kwt-textarea {
@@ -285,7 +319,7 @@ section:last-of-type {
 
 .kwt-counter--unicode {
   background: var(--c-accent-soft);
-  color: #1a7aa8;
+  color: var(--c-accent-ink);
 }
 
 /* Buttons */
@@ -314,7 +348,7 @@ section:last-of-type {
 
 .kwt-btn--primary {
   background: var(--c-primary);
-  color: #fff;
+  color: var(--c-on-primary);
   box-shadow: var(--shadow-sm);
 }
 .kwt-btn--primary:hover:not(:disabled) {
@@ -434,7 +468,7 @@ section:last-of-type {
 }
 .kwt-pill--accent {
   background: var(--c-accent-soft);
-  color: #1a7aa8;
+  color: var(--c-accent-ink);
 }
 
 /* Tables */
@@ -482,12 +516,12 @@ section:last-of-type {
 }
 .kwt-alert--danger {
   background: var(--c-danger-soft);
-  border-color: #f5b4bd;
+  border-color: var(--c-danger-border);
   color: var(--c-danger);
 }
 .kwt-alert--warn {
   background: var(--c-warn-soft);
-  border-color: #f4d3a8;
+  border-color: var(--c-warn-border);
   color: var(--c-warn);
 }
 

@@ -25,7 +25,7 @@ function RoleBanner({ role, onCheck }: { role: Role; onCheck: () => void }) {
       setBusy(false);
     }
   }
-  const box = { padding: '10px 14px', marginBottom: 12, borderRadius: 8, border: '1px solid var(--c-border)', background: '#fff8e6', fontSize: 13 } as const;
+  const box = { padding: '10px 14px', marginBottom: 12, borderRadius: 8, border: '1px solid var(--c-border)', background: 'var(--c-notice-bg)', fontSize: 13 } as const; /* 2026-12-06 09:18 +03: tokens, #2225 */
   if (role === 'member') return <div style={box} role="status">{t('readOnly')}</div>;
   if (role !== 'unauthorized') return null;
   return (

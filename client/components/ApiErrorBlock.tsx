@@ -65,10 +65,10 @@ export default function ApiErrorBlock({ label, error, onRetry }: Props) {
       {show && Object.keys(details).length > 0 && (
         <pre
           style={{
-            marginTop: 8, padding: 10, background: '#fff', borderRadius: 6,
+            /* 2026-12-06 09:18 +03: tokens, #2225 */ marginTop: 8, padding: 10, background: 'var(--c-surface)', borderRadius: 6,
             border: '1px solid var(--c-border)', fontSize: 11,
             fontFamily: 'SF Mono, Menlo, Consolas, monospace',
-            overflowX: 'auto', whiteSpace: 'pre-wrap', color: '#1f2028',
+            overflowX: 'auto', whiteSpace: 'pre-wrap', color: 'var(--c-ink-900)',
           }}
         >
 {JSON.stringify(details, null, 2)}

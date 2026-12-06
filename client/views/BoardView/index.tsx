@@ -191,7 +191,7 @@ export default function BoardView() {
             {sending ? 'Sending…' : 'Send SMS'}
           </button>
           {msg && <div className="kwt-alert kwt-mt-3">{msg}</div>}
-          <div className="kwt-hint" style={{ background: '#fff4e0', color: '#b66200', padding: '8px 12px', borderRadius: 6, marginTop: 14, fontSize: 12 }}>
+          <div className="kwt-hint" style={{ /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-hint-bg)', color: 'var(--c-warn)', padding: '8px 12px', borderRadius: 6, marginTop: 14, fontSize: 12 }}>
             Board-level quick send: <code>{`{item.*}`}</code> and <code>{`{column.*}`}</code> placeholders have no item to resolve against and will substitute to empty.
           </div>
         </div>

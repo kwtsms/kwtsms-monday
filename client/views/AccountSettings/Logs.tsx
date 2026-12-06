@@ -142,21 +142,21 @@ export default function Logs() {
           aria-modal="true"
           onClick={() => !clearing && setConfirmOpen(false)}
           style={{
-            position: 'fixed', inset: 0, background: 'rgba(22,26,51,0.4)',
+            position: 'fixed', inset: 0, /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-overlay)',
             zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}
         >
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: '#fff', borderRadius: 10, width: 440, maxWidth: '92vw',
-              boxShadow: '0 24px 48px rgba(22,26,51,0.25)', padding: 20,
+              /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-surface)', borderRadius: 10, width: 440, maxWidth: '92vw',
+              boxShadow: 'var(--shadow-modal)', padding: 20,
             }}
           >
-            <h3 style={{ margin: 0, marginBottom: 10, fontSize: 16, fontWeight: 700, color: '#d7263d' }}>
+            <h3 style={{ margin: 0, marginBottom: 10, fontSize: 16, fontWeight: 700, color: 'var(--c-danger)' }}>
               Clear all logs for {month}?
             </h3>
-            <p style={{ margin: 0, marginBottom: 14, fontSize: 13, color: '#434345', lineHeight: 1.5 }}>
+            <p style={{ margin: 0, marginBottom: 14, fontSize: 13, color: 'var(--c-ink-700)', lineHeight: 1.5 }}>
               This permanently deletes every log entry for this month from this app. Messages you sent still live in your kwtSMS account dashboard — this only clears the local app history. This cannot be undone.
             </p>
             <div className="kwt-row kwt-row--between">

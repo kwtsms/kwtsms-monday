@@ -47,8 +47,8 @@ export default function PlaceholdersHelp() {
         aria-label="Show available placeholders"
         title="Show available placeholders"
         style={{
-          width: 18, height: 18, borderRadius: '50%', border: '1px solid #d0d4e4',
-          background: '#fff', color: '#676879', fontSize: 11, fontWeight: 700,
+          width: 18, height: 18, borderRadius: '50%', /* 2026-12-06 09:18 +03: tokens, #2225 */ border: '1px solid var(--c-ctl-border)',
+          background: 'var(--c-surface)', color: 'var(--c-ink-600)', fontSize: 11, fontWeight: 700,
           cursor: 'pointer', padding: 0, lineHeight: '16px',
         }}
       >
@@ -58,20 +58,20 @@ export default function PlaceholdersHelp() {
         <div
           style={{
             position: 'absolute', top: 24, left: 0, zIndex: 50,
-            background: '#fff', border: '1px solid #e6e8ee', borderRadius: 8,
-            boxShadow: '0 6px 20px rgba(22,26,51,0.1)',
+            /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-surface)', border: '1px solid var(--c-border)', borderRadius: 8,
+            boxShadow: 'var(--shadow-pop)',
             padding: '10px 12px', width: 280, fontSize: 12,
           }}
         >
-          <div style={{ fontWeight: 700, marginBottom: 6, color: '#1f2028' }}>Placeholders</div>
+          <div style={{ fontWeight: 700, marginBottom: 6, color: 'var(--c-ink-900)' }}>Placeholders</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
             {PLACEHOLDERS.map((p) => (
               <code
                 key={p.token}
                 style={{
-                  background: '#f6f7fb', border: '1px solid #e6e8ee', borderRadius: 4,
+                  /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-code-bg)', border: '1px solid var(--c-border)', borderRadius: 4,
                   padding: '1px 6px', fontSize: 11, fontFamily: 'SF Mono, Menlo, Consolas, monospace',
-                  color: '#1f2028',
+                  color: 'var(--c-ink-900)',
                 }}
                 title={p.note}
               >
@@ -79,7 +79,7 @@ export default function PlaceholdersHelp() {
               </code>
             ))}
           </div>
-          <div style={{ marginTop: 8, color: '#676879', fontSize: 11 }}>
+          <div style={{ marginTop: 8, color: 'var(--c-ink-600)', fontSize: 11 }}>
             Missing values substitute to empty.
           </div>
         </div>

@@ -63,15 +63,15 @@ export default function NewTemplateButton({ onCreated }: Props) {
           aria-modal="true"
           onClick={() => !busy && setOpen(false)}
           style={{
-            position: 'fixed', inset: 0, background: 'rgba(22,26,51,0.4)',
+            position: 'fixed', inset: 0, /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-overlay)',
             zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}
         >
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: '#fff', borderRadius: 10, width: 440, maxWidth: '92vw',
-              boxShadow: '0 24px 48px rgba(22,26,51,0.25)', padding: 20,
+              /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-surface)', borderRadius: 10, width: 440, maxWidth: '92vw',
+              boxShadow: 'var(--shadow-modal)', padding: 20,
             }}
           >
             <h3 style={{ margin: 0, marginBottom: 14, fontSize: 16, fontWeight: 700 }}>New template</h3>
