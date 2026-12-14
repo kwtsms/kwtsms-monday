@@ -178,6 +178,7 @@ export async function runRecipe(
   // Claim the action before the send: a run that answers late or fails after the SMS
   // went out is re-sent by monday, and the re-sent run must not send a second SMS.
   const actionUuid = String(req.body?.runtimeMetadata?.actionUuid ?? '');
+  if (!actionUuid) console.warn('runRecipe: no actionUuid in the payload, no re-send guard for this run');
   if (actionUuid && !(await claimAction(accountId, actionUuid))) {
     console.log('runRecipe: action already handled', actionUuid);
     return { status: 'skipped', detail: 'action already handled' };
