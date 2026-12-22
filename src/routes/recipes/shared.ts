@@ -2,6 +2,7 @@ import { AuthedRequest } from '../../middleware/monday-jwt';
 import { getTemplate } from '../../storage/template-store';
 import { listTemplates } from '../../storage/template-store';
 import { send } from '../../core/send-pipeline';
+import { claimAction } from '../../storage/dedup-store';
 import initMondayClient from 'monday-sdk-js';
 
 // Mirror of client buildItemBag: flatten nested scalars so {item.board_name}
@@ -172,6 +173,15 @@ export async function runRecipe(
     if (!phoneRaw && cv.type === 'phone') {
       phoneRaw = cv.phone ?? cv.text ?? '';
     }
+  }
+
+  // Claim the action before the send: a run that answers late or fails after the SMS
+  // went out is re-sent by monday, and the re-sent run must not send a second SMS.
+  const actionUuid = String(req.body?.runtimeMetadata?.actionUuid ?? '');
+  if (!actionUuid) console.warn('runRecipe: no actionUuid in the payload, no re-send guard for this run');
+  if (actionUuid && !(await claimAction(accountId, actionUuid))) {
+    console.log('runRecipe: action already handled', actionUuid);
+    return { status: 'skipped', detail: 'action already handled' };
   }
 
   await send(

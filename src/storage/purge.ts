@@ -18,6 +18,7 @@ Key prefixes this app writes (all scoped by account id):
   logs:<a>:<YYYY-MM>          send logs (log-store)
   log:<a>:<YYYY-MM>:<id>      legacy per-entry logs, plus log:<a>:<YYYY-MM>:__index
   dedup:<a>:<hash>            helper exists but nothing writes it (unused)
+  dedup:<a>:action:<uuid>     automation action claims, plus dedup:<a>:actions (dedup-store claimAction)
   in-process caches           cache:templates:<a>, cache:logs:<a>:<m>, config:<a> cache entry
 */
 import { kvGet, kvDelete, kvList } from './index';
@@ -27,6 +28,7 @@ import { cacheInvalidatePrefix } from './kv-cache';
 // 2026-12-01 10:10 +03: purge also removes the monday OAuth token, authorize nonces and cached admin verdicts. #1569 job 192
 import { deleteOauth } from './oauth-store';
 import { clearAdminCache } from '../core/admin-check';
+import { purgeActions } from './dedup-store';
 
 const LOG_MONTHS_BACK = 60; // 2026-11-24 18:37 +03: covers well past the 90-day retention plus legacy data
 const LOG_MONTHS_FWD = 1;
@@ -59,6 +61,7 @@ export async function purgeAccount(a: string, now: number = Date.now()): Promise
   clearAdminCache(a);
   await purgeIndexed(`template:${a}`);
   await purgeIndexed(`recipe:${a}`);
+  await purgeActions(a);
   for (const m of months(now)) {
     await delIfPresent(`logs:${a}:${m}`);
     await purgeIndexed(`log:${a}:${m}`);
