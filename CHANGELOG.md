@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+Bug fixes.
+
 ### Added
 - The app follows the monday theme (light, dark, black): colours come from tokens that switch with the monday context theme. #2225 (2026-12-06 09:28 +03)
 - Integration name and version sent with requests.
