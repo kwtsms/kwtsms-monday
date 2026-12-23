@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api, prewarm } from '../../api/client';
-import { adminErrorText } from '../../utils/adminText'; // 2026-12-01 10:10 +03: #1569 job 192
+import { adminErrorText } from '../../utils/adminText';
 
 interface Settings {
   connected: boolean;
@@ -38,7 +38,7 @@ export default function Connect() {
       });
       await load();
     } catch (e) {
-      // 2026-12-01 10:10 +03: show the admin reason instead of a wrong password hint. #1569 job 192
+      // show the admin reason instead of a wrong password hint
       setMsg(adminErrorText(e) ?? 'Could not log in. Check your API username and password.');
     } finally {
       setBusy(false);
@@ -68,7 +68,7 @@ export default function Connect() {
       <b>Error loading settings:</b> {err}
     </div>
   );
-  if (!s) return <div className="kwt-loading">Loading settings…</div>;
+  if (!s) return <div className="kwt-loading">Loading settings...</div>;
 
   return (
     <div>
@@ -100,7 +100,7 @@ export default function Connect() {
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
               <button className="kwt-btn kwt-btn--ghost" onClick={reload} disabled={reloading}>
-                {reloading ? 'Reloading…' : 'Reload'}
+                {reloading ? 'Reloading...' : 'Reload'}
               </button>
               <button className="kwt-btn kwt-btn--danger" onClick={disconnect}>Logout</button>
             </div>
@@ -125,7 +125,7 @@ export default function Connect() {
             <input id="kwt-p" className="kwt-input" type="password" placeholder="••••••••" value={p} onChange={(e) => setP(e.target.value)} />
           </div>
           <button className="kwt-btn kwt-btn--primary" onClick={connect} disabled={!u || !p || busy}>
-            {busy ? 'Logging in…' : 'Login'}
+            {busy ? 'Logging in...' : 'Login'}
           </button>
           {msg && <div className="kwt-alert kwt-alert--danger kwt-mt-3">{msg}</div>}
         </div>

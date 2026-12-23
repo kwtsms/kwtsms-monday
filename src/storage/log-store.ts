@@ -49,10 +49,9 @@ async function readMonth(a: string, m: string): Promise<LogEntry[]> {
   }
 }
 
-// 2026-11-24 18:37 +03: F2 retention purge. The old purge in cron/sync.ts looked at the legacy "log:" prefix and
+// retention purge. The old purge in cron/sync.ts looked at the legacy "log:" prefix and
 // never touched the real "logs:<acct>:<YYYY-MM>" keys, so nothing was ever deleted. Deletes every
 // month whose calendar month is entirely older than 90 days. 500/month cap (RETENTION) is unchanged.
-// Why: data-handling gap before marketplace review. Job 120 monday review board.
 export const LOG_RETENTION_DAYS = 90;
 const PURGE_LOOKBACK_MONTHS = 36;
 
@@ -79,7 +78,7 @@ export async function purgeOldLogs(a: string, now: number = Date.now()): Promise
   return removed;
 }
 
-// 2026-11-24 18:37 +03: run the purge at most once a day per account per instance, after a write, never blocking the send.
+// run the purge at most once a day per account per instance, after a write, never blocking the send.
 const lastPurge = new Map<string, number>();
 function maybePurge(a: string): void {
   const now = Date.now();
@@ -97,7 +96,7 @@ export async function saveLog(a: string, entry: LogEntry): Promise<void> {
   const capped = list.length > RETENTION ? list.slice(list.length - RETENTION) : list;
   await kvSet(K(a, m), capped);
   cacheInvalidatePrefix(`cache:logs:${a}`);
-  maybePurge(a); // 2026-11-24 18:37 +03: F2, job 120
+  maybePurge(a);
 }
 
 export async function listLogs(a: string, month: string): Promise<LogEntry[]> {

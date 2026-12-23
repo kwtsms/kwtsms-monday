@@ -45,7 +45,7 @@ export default function History({ itemId }: { itemId: string }) {
                 to {r.to} · via {r.senderId}
               </div>
               <div style={{ fontSize: 13, marginTop: 4 }} title={r.body}>
-                {r.body.slice(0, 120)}{r.body.length > 120 ? '…' : ''}
+                {r.body.slice(0, 120)}{r.body.length > 120 ? '...' : ''}
               </div>
             </div>
           ))}

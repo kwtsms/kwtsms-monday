@@ -5,8 +5,8 @@ import Templates from './Templates';
 import Logs from './Logs';
 import Notifications from './Notifications';
 import Help from './Help';
-// 2026-12-01 10:10 +03: read-only screen for non-admins, Authorize banner when the account has no token. The server
-// enforces; this only shows the state. #1569 job 192
+// read-only screen for non-admins, Authorize banner when the account has no token. The server
+// enforces; this only shows the state
 import { api, contextIsAdmin } from '../../api/client';
 import { t, isArabic } from '../../utils/adminText';
 
@@ -25,7 +25,7 @@ function RoleBanner({ role, onCheck }: { role: Role; onCheck: () => void }) {
       setBusy(false);
     }
   }
-  const box = { padding: '10px 14px', marginBottom: 12, borderRadius: 8, border: '1px solid var(--c-border)', background: 'var(--c-notice-bg)', fontSize: 13 } as const; /* 2026-12-06 09:18 +03: tokens, #2225 */
+  const box = { padding: '10px 14px', marginBottom: 12, borderRadius: 8, border: '1px solid var(--c-border)', background: 'var(--c-notice-bg)', fontSize: 13 } as const;
   if (role === 'member') return <div style={box} role="status">{t('readOnly')}</div>;
   if (role !== 'unauthorized') return null;
   return (

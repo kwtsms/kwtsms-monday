@@ -2,6 +2,7 @@ import { AuthedRequest } from '../../middleware/monday-jwt';
 import { getTemplate } from '../../storage/template-store';
 import { listTemplates } from '../../storage/template-store';
 import { send } from '../../core/send-pipeline';
+import { claimAction } from '../../storage/dedup-store';
 import initMondayClient from 'monday-sdk-js';
 
 // Mirror of client buildItemBag: flatten nested scalars so {item.board_name}
@@ -65,12 +66,9 @@ export async function runRecipe(
 ): Promise<{ status: string; detail?: string }> {
   const accountId = req.monday!.accountId;
 
-  // Full payload dump so we can diagnose field-extraction misses in
-  // `mapps code:logs -i <v> -t console -s live`
-  console.log('runRecipe:payload', JSON.stringify(req.body, null, 2).slice(0, 2000));
-
   const fields = extractFields(req.body);
-  console.log('runRecipe:fields', JSON.stringify(fields));
+  // Field names only: the values hold phone numbers and message text.
+  console.log('runRecipe:fields', Object.keys(fields).join(','));
 
   const { boardId, itemId } = extractBoardAndItem(req.body);
   console.log('runRecipe:ids', JSON.stringify({ boardId, itemId }));
@@ -103,7 +101,7 @@ export async function runRecipe(
   // The Authorization header JWT is for webhook signature verification only,
   // NOT for GraphQL queries. Using the wrong token causes silent API failures.
   const payload = req.body?.payload ?? req.body;
-  // 2026-11-19 22:17 +03: the token lives in the verified Authorization JWT (req.monday), not in the body, #1569
+  // the token lives in the verified Authorization JWT (req.monday), not in the body
   const shortLivedToken = req.monday?.shortLivedToken
     ?? payload?.shortLivedToken
     ?? payload?.token
@@ -172,6 +170,15 @@ export async function runRecipe(
     if (!phoneRaw && cv.type === 'phone') {
       phoneRaw = cv.phone ?? cv.text ?? '';
     }
+  }
+
+  // Claim the action before the send: a run that answers late or fails after the SMS
+  // went out is re-sent by monday, and the re-sent run must not send a second SMS.
+  const actionUuid = String(req.body?.runtimeMetadata?.actionUuid ?? '');
+  if (!actionUuid) console.warn('runRecipe: no actionUuid in the payload, no re-send guard for this run');
+  if (actionUuid && !(await claimAction(accountId, actionUuid))) {
+    console.log('runRecipe: action already handled', actionUuid);
+    return { status: 'skipped', detail: 'action already handled' };
   }
 
   await send(
