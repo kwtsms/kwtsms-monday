@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../../api/client';
+import { statusLabel } from '../../utils/statusLabel';
 import ApiErrorBlock from '../../components/ApiErrorBlock';
 
 interface Log {
@@ -99,7 +100,7 @@ export default function Logs() {
               <td>{l.source}</td>
               <td>{l.testMode ? <span className="kwt-pill kwt-pill--accent">test</span> : ''}</td>
               <td>
-                <span className={statusPill(l.status)}>{l.status}</span>
+                <span className={statusPill(l.status)}>{statusLabel(l.status, l.testMode)}</span>
                 {(l.statusReason || l.errorCode) && (
                   <div style={{ fontSize: 11, color: 'var(--c-ink-500)', marginTop: 2 }}>
                     {l.statusReason || l.errorCode}{l.errorMsg ? `: ${l.errorMsg}` : ''}

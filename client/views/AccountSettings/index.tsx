@@ -45,10 +45,12 @@ function RoleBanner({ role, onCheck }: { role: Role; onCheck: () => void }) {
 
 export default function AccountSettings() {
   const [role, setRole] = useState<Role>('unknown');
+  const [version, setVersion] = useState(0);
   const check = useCallback(() => {
     api<{ role: Role }>('/api/me/role').then((r) => setRole(r.role)).catch(() => setRole('unknown'));
   }, []);
   useEffect(check, [check]);
+  const changed = useCallback(() => { setVersion((v) => v + 1); check(); }, [check]);
   const locked = role === 'member' || role === 'unauthorized';
   return (
     <div className="kwtsms-settings" dir={isArabic() ? 'rtl' : undefined}>
@@ -63,8 +65,8 @@ export default function AccountSettings() {
       </nav>
       {/* fieldset disabled makes every input and button below read-only for non-admins */}
       <fieldset disabled={locked} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
-        <section id="connect"><Connect /></section>
-        <section id="defaults"><GatewayDefaults /></section>
+        <section id="connect"><Connect onChange={changed} /></section>
+        <section id="defaults"><GatewayDefaults key={version} /></section>
         <section id="templates"><Templates /></section>
       </fieldset>
       <section id="logs"><Logs /></section>

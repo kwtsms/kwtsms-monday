@@ -26,10 +26,10 @@ export default function Sparkline({
   return (
     <div>
       <div className="kwt-row" style={{ gap: 14, fontSize: 11, color: 'var(--c-ink-500)', marginBottom: 6 }}>
-        <span><span style={{ display: 'inline-block', width: 10, height: 10, background: 'var(--c-chart-ok)', borderRadius: 2, marginRight: 4, verticalAlign: 'middle' }}></span>Delivered</span>
+        <span><span style={{ display: 'inline-block', width: 10, height: 10, background: 'var(--c-chart-ok)', borderRadius: 2, marginRight: 4, verticalAlign: 'middle' }}></span>Sent</span>
         <span><span style={{ display: 'inline-block', width: 10, height: 10, background: 'var(--c-chart-bad)', borderRadius: 2, marginRight: 4, verticalAlign: 'middle' }}></span>Failed</span>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Last 7 days delivery chart">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Messages sent and failed, last 7 days">
         {/* baseline */}
         <line x1={PADDING.left} x2={W - PADDING.right} y1={H - PADDING.bottom} y2={H - PADDING.bottom} stroke="var(--c-axis)" />
         {series.map((s, i) => {

@@ -9,6 +9,7 @@ import { requireAdmin, requireAdminFresh, MAX_NOTIF_RECIPIENTS } from '../../cor
 // authorize round trip, disconnect drops the OAuth token
 import { createNonce, deleteOauth } from '../../storage/oauth-store';
 import { getEnv } from '../../core/monday-env';
+import { clearAdminCache } from '../../core/admin-check';
 
 const router = Router();
 const client = new KwtSmsClient();
@@ -123,6 +124,7 @@ router.post('/reload', mondayAuth, requireAdmin, async (req: AuthedRequest, res)
 router.post('/disconnect', mondayAuth, requireAdminFresh, async (req: AuthedRequest, res) => {
   await deleteKwtCreds(req.monday!.accountId);
   await deleteOauth(req.monday!.accountId); // drop the stored monday token too
+  clearAdminCache(req.monday!.accountId); // else the old verdict stays valid for a minute
   const cfg = await getConfig(req.monday!.accountId);
   cfg.connected = false;
   await setConfig(req.monday!.accountId, cfg);

@@ -3,6 +3,7 @@ import mondaySdk from 'monday-sdk-js';
 import { api, prewarm, reportValueCreated } from '../../api/client';
 import ApiErrorBlock from '../../components/ApiErrorBlock';
 import { countSms } from '../../utils/smsCount';
+import { statusLabel } from '../../utils/statusLabel';
 import { fetchMe } from '../../utils/templateContext';
 import NewTemplateButton from '../../components/NewTemplateButton';
 import PlaceholdersHelp from '../../components/PlaceholdersHelp';
@@ -224,7 +225,7 @@ export default function BoardView() {
                 <td>{l.to}</td>
                 <td title={l.body} style={{ cursor: l.body.length > 80 ? 'help' : 'default' }}>{l.body.slice(0, 80)}{l.body.length > 80 ? '...' : ''}</td>
                 <td>{l.source}</td>
-                <td><span className={statusPill(l.status)}>{l.status}</span></td>
+                <td><span className={statusPill(l.status)}>{statusLabel(l.status, l.testMode)}</span></td>
               </tr>
             ))}
             {rows.length === 0 && <tr><td colSpan={5} className="kwt-empty">No messages yet for this board.</td></tr>}

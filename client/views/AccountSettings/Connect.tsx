@@ -8,7 +8,9 @@ interface Settings {
   balance: { amount: number; syncedAt: number };
 }
 
-export default function Connect() {
+// onChange tells the page to read the settings and the role again: a login brings the sender IDs,
+// a logout also drops the monday authorization
+export default function Connect({ onChange }: { onChange?: () => void }) {
   const [s, setS] = useState<Settings | null>(null);
   const [u, setU] = useState('');
   const [p, setP] = useState('');
@@ -36,7 +38,9 @@ export default function Connect() {
         method: 'POST',
         body: JSON.stringify({ username: u, password: p }),
       });
+      setP('');
       await load();
+      onChange?.();
     } catch (e) {
       // show the admin reason instead of a wrong password hint
       setMsg(adminErrorText(e) ?? 'Could not log in. Check your API username and password.');
@@ -45,8 +49,14 @@ export default function Connect() {
     }
   }
   async function disconnect() {
-    await api('/api/settings/disconnect', { method: 'POST' });
-    await load();
+    setMsg('');
+    try {
+      await api('/api/settings/disconnect', { method: 'POST' });
+      await load();
+      onChange?.();
+    } catch (e) {
+      setMsg(adminErrorText(e) ?? 'Logout failed: ' + String(e));
+    }
   }
   async function reload() {
     setReloading(true);
@@ -55,6 +65,7 @@ export default function Connect() {
       await prewarm();
       await api('/api/settings/reload', { method: 'POST' });
       await load();
+      onChange?.();
       setMsg('Reloaded · ' + new Date().toLocaleTimeString());
     } catch (e) {
       setMsg(adminErrorText(e) ?? 'Reload failed: ' + String(e));
@@ -107,7 +118,7 @@ export default function Connect() {
           </div>
           {msg && (
             <div
-              className={'kwt-alert kwt-mt-3 ' + (msg.startsWith('Reload failed') ? 'kwt-alert--danger' : '')}
+              className={'kwt-alert kwt-mt-3 ' + (!msg.startsWith('Reloaded') ? 'kwt-alert--danger' : '')}
               style={{ fontSize: 13 }}
             >
               {msg}

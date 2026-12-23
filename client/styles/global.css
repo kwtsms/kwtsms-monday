@@ -682,3 +682,10 @@ textarea:focus-visible {
   outline: 2px solid var(--c-primary);
   outline-offset: 2px;
 }
+
+/* narrow screens: wide tables and the section links scroll inside themselves, not the page */
+@media (max-width: 640px) {
+  .kwt-table { display: block; overflow-x: auto; }
+  .kwt-table td:first-child { white-space: nowrap; }
+  .kwtsms-anchors { overflow-x: auto; }
+}

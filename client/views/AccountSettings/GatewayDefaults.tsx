@@ -1,14 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../../api/client';
+import { adminErrorText } from '../../utils/adminText';
 
 export default function GatewayDefaults() {
   const [s, setS] = useState<any>(null);
+  const [err, setErr] = useState('');
   useEffect(() => {
     void (async () => setS(await api<any>('/api/settings').catch(() => null)))();
   }, []);
   async function update(patch: Record<string, unknown>) {
-    await api('/api/settings', { method: 'PUT', body: JSON.stringify(patch) });
-    setS({ ...s, ...patch });
+    setErr('');
+    try {
+      await api('/api/settings', { method: 'PUT', body: JSON.stringify(patch) });
+      setS((cur: any) => ({ ...cur, ...patch }));
+    } catch (e) {
+      setErr(adminErrorText(e) ?? 'Not saved: ' + String(e));
+    }
   }
   if (!s) return null;
 
@@ -63,6 +70,7 @@ export default function GatewayDefaults() {
             &nbsp;Test mode
           </label>
         </div>
+        {err && <div className="kwt-alert kwt-alert--danger kwt-mt-3">{err}</div>}
         <div className="kwt-hint" style={{ marginTop: 8, fontSize: 12, color: 'var(--c-ink-500)' }}>
           Test mode: message is billed and logged on kwtSMS but never reaches the recipient's handset. Useful for dry-running templates and flows without spamming customers. Test messages can be deleted from your kwtSMS account.
         </div>
