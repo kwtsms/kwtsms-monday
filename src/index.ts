@@ -26,12 +26,11 @@ process.on('unhandledRejection', (reason) => {
 process.on('uncaughtException', (err) => {
   logger().error('uncaughtException', { error: String(err), stack: err.stack });
 });
-// 2026-11-24 18:37 +03: F3 removed the unauthenticated /cron/sync route (nothing schedules it; no scheduler is configured). Job 120.
 import webhookRouter from './routes/webhooks/lifecycle';
 import { logPath } from './core/log-path';
 import oauthRouter from './routes/oauth';
 import settingsRouter from './routes/api/settings';
-import meRouter from './routes/api/me'; // 2026-12-01 10:10 +03: GET /api/me/role for the settings UI. #1569 job 192
+import meRouter from './routes/api/me'; // GET /api/me/role for the settings UI
 import templatesRouter from './routes/api/templates';
 import logsRouter from './routes/api/logs';
 import sendRouter from './routes/api/send';
@@ -51,7 +50,7 @@ app.use((req, res, next) => {
   res.on('finish', () => {
     const dur = Date.now() - start;
     const accountId = (req as any).monday?.accountId;
-    // 2026-11-24 18:37 +03: F5 log the path only; the query string carries the OAuth ?code=. Job 120.
+    // log the path only; the query string carries the OAuth ?code=
     const line = `${req.method} ${logPath(req)} ${res.statusCode} ${dur}ms${accountId ? ' acc=' + accountId : ''}`;
     if (res.statusCode >= 500) logger().error(line);
     else if (res.statusCode >= 400) logger().warn(line);
@@ -60,7 +59,7 @@ app.use((req, res, next) => {
   next();
 });
 
-// 2026-11-24 18:37 +03: F1 monday lifecycle webhook (uninstall purge), JWT-verified in the router. Job 120.
+// monday lifecycle webhook (uninstall purge), JWT-verified in the router
 app.use('/webhooks', webhookRouter);
 app.use('/oauth', oauthRouter);
 app.use('/api/settings', settingsRouter);
@@ -79,7 +78,6 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', version: '0.1.0' });
 });
 
-// 2026-11-24 18:37 +03: F4 removed the temporary /api/debug/recipe route (echoed fields and token source, no auth gate on failures). Job 120 monday review board.
 
 // Pre-warm endpoint: forces SecureStorage auth to happen on the serving
 // instance before the client fires a POST. Client calls this first so a

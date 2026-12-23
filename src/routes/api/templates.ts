@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { randomUUID } from 'crypto';
 import { mondayAuth, AuthedRequest } from '../../middleware/monday-jwt';
-// 2026-11-24 18:37 +03: F7 admin-only writes and length limits. Job 120 monday review board.
+// admin-only writes and length limits
 import { requireAdmin, checkTemplate } from '../../core/limits';
 import {
   listTemplates,

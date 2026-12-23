@@ -1,7 +1,5 @@
 /*
 FILE:      src/routes/api/me.ts
-CREATED:   2026-12-01 10:10 +03
-TASK:      #1569 job 192
 AUTHOR:    M Alhassoun
 WHAT:      GET /api/me/role: tells the settings screen if this user is an account admin, or the app needs authorizing.
 WHY:       the UI shows read-only mode and the Authorize banner from this answer; the server still enforces on every write.

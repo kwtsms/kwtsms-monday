@@ -101,7 +101,7 @@ export async function runRecipe(
   // The Authorization header JWT is for webhook signature verification only,
   // NOT for GraphQL queries. Using the wrong token causes silent API failures.
   const payload = req.body?.payload ?? req.body;
-  // 2026-11-19 22:17 +03: the token lives in the verified Authorization JWT (req.monday), not in the body, #1569
+  // the token lives in the verified Authorization JWT (req.monday), not in the body
   const shortLivedToken = req.monday?.shortLivedToken
     ?? payload?.shortLivedToken
     ?? payload?.token

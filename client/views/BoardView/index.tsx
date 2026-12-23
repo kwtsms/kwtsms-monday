@@ -154,7 +154,7 @@ export default function BoardView() {
         <div className="kwt-card" style={{ maxWidth: 640 }}>
           <div className="kwt-field">
             <label className="kwt-label">To</label>
-            {/* 2026-11-05 11:14 +03: placeholders use 965XXXXXXXX, the old sample mobile numbers belong to real people, int-testnumber */}
+            {/* placeholders use 965XXXXXXXX, never a real number */}
             <input className="kwt-input" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="965XXXXXXXX, 965XXXXXXXX .." />
           </div>
           <div className="kwt-field">
@@ -191,7 +191,7 @@ export default function BoardView() {
             {sending ? 'Sending...' : 'Send SMS'}
           </button>
           {msg && <div className="kwt-alert kwt-mt-3">{msg}</div>}
-          <div className="kwt-hint" style={{ /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-hint-bg)', color: 'var(--c-warn)', padding: '8px 12px', borderRadius: 6, marginTop: 14, fontSize: 12 }}>
+          <div className="kwt-hint" style={{ background: 'var(--c-hint-bg)', color: 'var(--c-warn)', padding: '8px 12px', borderRadius: 6, marginTop: 14, fontSize: 12 }}>
             Board-level quick send: <code>{`{item.*}`}</code> and <code>{`{column.*}`}</code> placeholders have no item to resolve against and will substitute to empty.
           </div>
         </div>

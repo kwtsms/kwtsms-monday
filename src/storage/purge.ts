@@ -1,7 +1,5 @@
 /*
 FILE:      src/storage/purge.ts
-CREATED:   2026-11-24 18:37 +03
-TASK:      job 120 monday review board (F1)
 AUTHOR:    M Alhassoun
 WHAT:      purgeAccount(accountId): deletes EVERY key this app stores for one monday account.
 WHY:       uninstall must leave no customer data (credentials, config, templates, recipes, logs, caches).
@@ -25,12 +23,12 @@ import { kvGet, kvDelete, kvList } from './index';
 import { deleteKwtCreds } from './secret-store';
 import { deleteConfig } from './config-store';
 import { cacheInvalidatePrefix } from './kv-cache';
-// 2026-12-01 10:10 +03: purge also removes the monday OAuth token, authorize nonces and cached admin verdicts. #1569 job 192
+// purge also removes the monday OAuth token, authorize nonces and cached admin verdicts
 import { deleteOauth } from './oauth-store';
 import { clearAdminCache } from '../core/admin-check';
 import { purgeActions } from './dedup-store';
 
-const LOG_MONTHS_BACK = 60; // 2026-11-24 18:37 +03: covers well past the 90-day retention plus legacy data
+const LOG_MONTHS_BACK = 60; // covers well past the 90-day retention plus legacy data
 const LOG_MONTHS_FWD = 1;
 
 function months(now: number): string[] {

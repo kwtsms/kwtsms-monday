@@ -4,7 +4,7 @@
  * accent, not a flood. Montserrat for headings, Lato for body. Subtle motion.
  */
 
-/* 2026-11-24 18:37 +03: F6 self-hosted Lato and Montserrat (latin subset, woff2, OFL licence) replacing the fonts.googleapis.com @import so the app calls no third-party domain. Job 120 monday review board. */
+/* self-hosted Lato and Montserrat (latin subset, woff2, OFL licence) replacing the fonts.googleapis.com @import so the app calls no third-party domain */
 @font-face {
   font-family: 'Lato';
   font-style: normal;
@@ -83,7 +83,7 @@
 }
 
 
-/* 2026-12-06 09:18 +03: theme tokens for the monday theme (#2225). The light values are the colours used before.
+/* theme tokens for the monday theme. The light values are the colours used before.
    client/theme.ts reads monday.get('context').theme (light | dark | black) and listens for changes,
    then sets html[data-kwt-theme] (these overrides).
    No OS prefers-color-scheme block: the app renders inside monday, which owns the mode. */

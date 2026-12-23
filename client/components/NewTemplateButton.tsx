@@ -63,14 +63,14 @@ export default function NewTemplateButton({ onCreated }: Props) {
           aria-modal="true"
           onClick={() => !busy && setOpen(false)}
           style={{
-            position: 'fixed', inset: 0, /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-overlay)',
+            position: 'fixed', inset: 0, background: 'var(--c-overlay)',
             zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}
         >
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-surface)', borderRadius: 10, width: 440, maxWidth: '92vw',
+              background: 'var(--c-surface)', borderRadius: 10, width: 440, maxWidth: '92vw',
               boxShadow: 'var(--shadow-modal)', padding: 20,
             }}
           >

@@ -3,9 +3,9 @@ import { KwtSenderId, KwtCoverageEntry, KwtSendRequest, KwtSendResponse } from '
 
 const API_BASE = process.env.KWTSMS_API_BASE ?? 'https://www.kwtsms.com/API';
 
-// 2026-11-05 15:06 +03: integration name and version on every kwtSMS call (no personal data), so kwtSMS can
+// integration name and version on every kwtSMS call (no personal data), so kwtSMS can
 // count accounts per integration. Version read from package.json at runtime (src/core and
-// dist/core both sit two levels below it; rootDir src rules out a JSON import), #939.
+// dist/core both sit two levels below it; rootDir src rules out a JSON import)
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { version } = require('../../package.json') as { version: string };
 export const USER_AGENT = `kwtsms-monday/${version}`;
@@ -18,12 +18,12 @@ interface AuthCreds {
 async function post<T>(path: string, body: Record<string, unknown>): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     method: 'POST',
-    // 2026-11-05 15:06 +03: User-Agent identifies the integration, #939.
+    // User-Agent identifies the integration
     headers: { 'Content-Type': 'application/json', 'User-Agent': USER_AGENT },
     body: JSON.stringify(body),
   });
-  // 2026-11-12 20:02 +03: kwtSMS answers errors with HTTP 4xx plus a JSON body (ERR003 = 403). Return that body so
-  // callers see result ERROR + the ERR code; throw only when the body is not kwtSMS JSON. monday-errbody (#1297 test).
+  // kwtSMS answers errors with HTTP 4xx plus a JSON body (ERR003 = 403). Return that body so
+  // callers see result ERROR + the ERR code; throw only when the body is not kwtSMS JSON
   const text = await res.text();
   let parsed: unknown;
   try {

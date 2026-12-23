@@ -1,7 +1,5 @@
 /*
 FILE:      client/theme.ts
-CREATED:   2026-12-06 09:18 +03
-TASK:      #2225
 AUTHOR:    M Alhassoun
 WHAT:      Follows the monday theme (light, dark, black): sets html[data-kwt-theme] from monday.get('context').theme
            and again on every monday.listen('context') event.

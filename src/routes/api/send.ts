@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { mondayAuth, AuthedRequest } from '../../middleware/monday-jwt';
 import { send, SendTarget } from '../../core/send-pipeline';
-// 2026-11-24 18:37 +03: F7 message and phone-list limits. Job 120 monday review board.
+// message and phone-list limits
 import { checkMessage, checkTargets } from '../../core/limits';
 import initMondayClient from 'monday-sdk-js';
 
