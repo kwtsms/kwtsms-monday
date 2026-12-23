@@ -113,7 +113,7 @@ export default function NewTemplateButton({ onCreated }: Props) {
                 onClick={save}
                 disabled={busy || !name.trim() || !body.trim()}
               >
-                {busy ? 'Saving…' : 'Save'}
+                {busy ? 'Saving...' : 'Save'}
               </button>
             </div>
           </div>

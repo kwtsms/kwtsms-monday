@@ -68,7 +68,7 @@ export default function Connect() {
       <b>Error loading settings:</b> {err}
     </div>
   );
-  if (!s) return <div className="kwt-loading">Loading settings…</div>;
+  if (!s) return <div className="kwt-loading">Loading settings...</div>;
 
   return (
     <div>
@@ -100,7 +100,7 @@ export default function Connect() {
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
               <button className="kwt-btn kwt-btn--ghost" onClick={reload} disabled={reloading}>
-                {reloading ? 'Reloading…' : 'Reload'}
+                {reloading ? 'Reloading...' : 'Reload'}
               </button>
               <button className="kwt-btn kwt-btn--danger" onClick={disconnect}>Logout</button>
             </div>
@@ -125,7 +125,7 @@ export default function Connect() {
             <input id="kwt-p" className="kwt-input" type="password" placeholder="••••••••" value={p} onChange={(e) => setP(e.target.value)} />
           </div>
           <button className="kwt-btn kwt-btn--primary" onClick={connect} disabled={!u || !p || busy}>
-            {busy ? 'Logging in…' : 'Login'}
+            {busy ? 'Logging in...' : 'Login'}
           </button>
           {msg && <div className="kwt-alert kwt-alert--danger kwt-mt-3">{msg}</div>}
         </div>

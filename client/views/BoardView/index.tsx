@@ -138,7 +138,7 @@ export default function BoardView() {
     }
   }
 
-  if (!ctx) return <div className="kwt-loading">Loading…</div>;
+  if (!ctx) return <div className="kwt-loading">Loading...</div>;
 
   const smsCount = countSms(body);
 
@@ -188,7 +188,7 @@ export default function BoardView() {
             </div>
           </div>
           <button className="kwt-btn kwt-btn--primary" onClick={doSend} disabled={!phone || !body || sending}>
-            {sending ? 'Sending…' : 'Send SMS'}
+            {sending ? 'Sending...' : 'Send SMS'}
           </button>
           {msg && <div className="kwt-alert kwt-mt-3">{msg}</div>}
           <div className="kwt-hint" style={{ /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-hint-bg)', color: 'var(--c-warn)', padding: '8px 12px', borderRadius: 6, marginTop: 14, fontSize: 12 }}>
@@ -222,7 +222,7 @@ export default function BoardView() {
               <tr key={l.logId}>
                 <td>{new Date(l.timestamp).toLocaleString()}</td>
                 <td>{l.to}</td>
-                <td title={l.body} style={{ cursor: l.body.length > 80 ? 'help' : 'default' }}>{l.body.slice(0, 80)}{l.body.length > 80 ? '…' : ''}</td>
+                <td title={l.body} style={{ cursor: l.body.length > 80 ? 'help' : 'default' }}>{l.body.slice(0, 80)}{l.body.length > 80 ? '...' : ''}</td>
                 <td>{l.source}</td>
                 <td><span className={statusPill(l.status)}>{l.status}</span></td>
               </tr>

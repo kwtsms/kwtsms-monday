@@ -214,7 +214,7 @@ export default function BoardMenuBulk() {
     }
   }
 
-  if (!ctx) return <div className="kwt-loading">Loading…</div>;
+  if (!ctx) return <div className="kwt-loading">Loading...</div>;
 
   const smsCount = countSms(body);
 
@@ -299,7 +299,7 @@ export default function BoardMenuBulk() {
       )}
 
       <button className="kwt-btn kwt-btn--primary kwt-mt-3" onClick={confirmSend} disabled={!body || hasPhone === 0 || sending}>
-        {sending ? 'Sending…' : `Send to ${hasPhone}`}
+        {sending ? 'Sending...' : `Send to ${hasPhone}`}
       </button>
       {msg && <div className="kwt-alert kwt-mt-3">{msg}</div>}
     </div>

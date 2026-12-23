@@ -88,7 +88,7 @@ export default function ItemView() {
     };
   }, []);
 
-  if (!ctx) return <div className="kwt-loading">Loading…</div>;
+  if (!ctx) return <div className="kwt-loading">Loading...</div>;
   const itemId = String(ctx.itemId ?? '');
   const boardId = String(ctx.boardId ?? '');
 

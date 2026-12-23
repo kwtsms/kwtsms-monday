@@ -55,7 +55,7 @@ export default function Notifications() {
         <div className="kwt-field">
           <label className="kwt-label">Notify these users</label>
           {users.length === 0 ? (
-            <div className="kwt-hint">Loading workspace users…</div>
+            <div className="kwt-hint">Loading workspace users...</div>
           ) : (
             <div style={{ maxHeight: 200, overflow: 'auto', border: '1px solid var(--c-border)', borderRadius: 'var(--r-md)', padding: 8 }}>
               {users.map((u) => (

@@ -85,7 +85,7 @@ export default function Templates() {
           </div>
         </div>
         <button className="kwt-btn kwt-btn--primary" onClick={add} disabled={busy}>
-          {busy ? 'Adding…' : 'Add template'}
+          {busy ? 'Adding...' : 'Add template'}
         </button>
         {err && <div className="kwt-alert kwt-alert--danger kwt-mt-3">{err}</div>}
       </div>
@@ -110,7 +110,7 @@ export default function Templates() {
             {list.map((t) => (
               <tr key={t.id}>
                 <td><b>{t.name}</b></td>
-                <td>{t.body.slice(0, 80)}{t.body.length > 80 ? '…' : ''}</td>
+                <td>{t.body.slice(0, 80)}{t.body.length > 80 ? '...' : ''}</td>
                 <td>{new Date(t.updatedAt).toLocaleString()}</td>
                 <td><button className="kwt-btn kwt-btn--sm kwt-btn--danger" onClick={() => del(t.id)}>Delete</button></td>
               </tr>

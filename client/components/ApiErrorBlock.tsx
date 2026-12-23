@@ -58,7 +58,7 @@ export default function ApiErrorBlock({ label, error, onRetry }: Props) {
             onClick={retry}
             disabled={busy}
           >
-            {busy ? 'Retrying…' : 'Retry'}
+            {busy ? 'Retrying...' : 'Retry'}
           </button>
         </div>
       </div>
