@@ -210,5 +210,5 @@ export async function runRecipe(
     },
   );
   console.log('runRecipe: send() completed for item', itemId);
-  return { status: 'sent', detail: `item=${itemId} phone=${phoneRaw} body=${body.slice(0, 60)}` };
+  return { status: 'sent', detail: `item=${itemId}` };
 }

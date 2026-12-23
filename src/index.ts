@@ -28,6 +28,7 @@ process.on('uncaughtException', (err) => {
 });
 import webhookRouter from './routes/webhooks/lifecycle';
 import { logPath } from './core/log-path';
+import { errorHandler } from './middleware/error-handler';
 import oauthRouter from './routes/oauth';
 import settingsRouter from './routes/api/settings';
 import meRouter from './routes/api/me'; // GET /api/me/role for the settings UI
@@ -102,6 +103,10 @@ app.use('/assets', express.static(path.join(clientDir, 'assets')));
 app.get(['/views/*', '/actions/*', '/'], (_req, res) => {
   res.sendFile(path.join(clientDir, 'index.html'));
 });
+
+// Last: a bad request body or an unexpected error is logged by status and type only.
+// The Express default prints the error, and a JSON error carries a piece of the body.
+app.use(errorHandler);
 
 // Bind the port as fast as possible so Cloud Run's startup probe succeeds.
 // Blocking on SecureStorage warmup before listen() was causing 503s when the
