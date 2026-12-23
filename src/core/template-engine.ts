@@ -38,6 +38,17 @@ function now(): string {
   }).format(new Date());
 }
 
+// An item name is often typed by an outsider (a form, a lead), so it carries no
+// link into an SMS. "1.5 L" stays; cut at 60 characters, never inside one.
+function cleanTitle(name: string): string {
+  const clean = name
+    .replace(/:\/\/|[\x00-\x1f\x7f<>\\/]/g, ' ')
+    .replace(/(?<=[\p{L}\p{M}])\.(?=[\p{L}\p{N}])|(?<=\p{N})\.(?=\p{L})/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return Array.from(clean).slice(0, 60).join('').trim();
+}
+
 export function resolveTemplate(body: string, ctx: TemplateContext): TemplateResult {
   const warnings: string[] = [];
   const out = body.replace(TOKEN_RE, (_full, nsRaw, key) => {
@@ -50,7 +61,8 @@ export function resolveTemplate(body: string, ctx: TemplateContext): TemplateRes
       warnings.push(key ? `${ns}.${key}` : ns);
       return '';
     }
-    return String(value);
+    // Only the item name is cleaned: column types are not known here, and a link column must keep its link.
+    return ns === 'item' && key === 'name' ? cleanTitle(String(value)) : String(value);
   });
   return { body: out, warnings };
 }
