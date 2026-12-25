@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api, prewarm } from '../../api/client';
-import { adminErrorText } from '../../utils/adminText'; // 2026-12-01 10:10 +03: #1569 job 192
+import { adminErrorText } from '../../utils/adminText';
 
 interface Settings {
   connected: boolean;
@@ -8,7 +8,9 @@ interface Settings {
   balance: { amount: number; syncedAt: number };
 }
 
-export default function Connect() {
+// onChange tells the page to read the settings and the role again: a login brings the sender IDs,
+// a logout also drops the monday authorization
+export default function Connect({ onChange }: { onChange?: () => void }) {
   const [s, setS] = useState<Settings | null>(null);
   const [u, setU] = useState('');
   const [p, setP] = useState('');
@@ -36,17 +38,25 @@ export default function Connect() {
         method: 'POST',
         body: JSON.stringify({ username: u, password: p }),
       });
+      setP('');
       await load();
+      onChange?.();
     } catch (e) {
-      // 2026-12-01 10:10 +03: show the admin reason instead of a wrong password hint. #1569 job 192
+      // show the admin reason instead of a wrong password hint
       setMsg(adminErrorText(e) ?? 'Could not log in. Check your API username and password.');
     } finally {
       setBusy(false);
     }
   }
   async function disconnect() {
-    await api('/api/settings/disconnect', { method: 'POST' });
-    await load();
+    setMsg('');
+    try {
+      await api('/api/settings/disconnect', { method: 'POST' });
+      await load();
+      onChange?.();
+    } catch (e) {
+      setMsg(adminErrorText(e) ?? 'Logout failed: ' + String(e));
+    }
   }
   async function reload() {
     setReloading(true);
@@ -55,6 +65,7 @@ export default function Connect() {
       await prewarm();
       await api('/api/settings/reload', { method: 'POST' });
       await load();
+      onChange?.();
       setMsg('Reloaded · ' + new Date().toLocaleTimeString());
     } catch (e) {
       setMsg(adminErrorText(e) ?? 'Reload failed: ' + String(e));
@@ -68,7 +79,7 @@ export default function Connect() {
       <b>Error loading settings:</b> {err}
     </div>
   );
-  if (!s) return <div className="kwt-loading">Loading settings…</div>;
+  if (!s) return <div className="kwt-loading">Loading settings...</div>;
 
   return (
     <div>
@@ -100,14 +111,14 @@ export default function Connect() {
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
               <button className="kwt-btn kwt-btn--ghost" onClick={reload} disabled={reloading}>
-                {reloading ? 'Reloading…' : 'Reload'}
+                {reloading ? 'Reloading...' : 'Reload'}
               </button>
               <button className="kwt-btn kwt-btn--danger" onClick={disconnect}>Logout</button>
             </div>
           </div>
           {msg && (
             <div
-              className={'kwt-alert kwt-mt-3 ' + (msg.startsWith('Reload failed') ? 'kwt-alert--danger' : '')}
+              className={'kwt-alert kwt-mt-3 ' + (!msg.startsWith('Reloaded') ? 'kwt-alert--danger' : '')}
               style={{ fontSize: 13 }}
             >
               {msg}
@@ -125,7 +136,7 @@ export default function Connect() {
             <input id="kwt-p" className="kwt-input" type="password" placeholder="••••••••" value={p} onChange={(e) => setP(e.target.value)} />
           </div>
           <button className="kwt-btn kwt-btn--primary" onClick={connect} disabled={!u || !p || busy}>
-            {busy ? 'Logging in…' : 'Login'}
+            {busy ? 'Logging in...' : 'Login'}
           </button>
           {msg && <div className="kwt-alert kwt-alert--danger kwt-mt-3">{msg}</div>}
         </div>

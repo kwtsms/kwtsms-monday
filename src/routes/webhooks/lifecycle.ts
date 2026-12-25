@@ -1,7 +1,5 @@
 /*
 FILE:      src/routes/webhooks/lifecycle.ts
-CREATED:   2026-11-24 18:37 +03
-TASK:      job 120 monday review board (F1)
 AUTHOR:    M Alhassoun
 WHAT:      POST /webhooks/monday: monday app lifecycle webhook (install, uninstall, ...).
 WHY:       nothing called the uninstall purge; customer data stayed after uninstall.
@@ -19,16 +17,16 @@ const router = Router();
 
 router.post('/monday', async (req, res) => {
   const token = (req.headers.authorization ?? '').replace(/^Bearer\s+/, '');
-  // 2026-11-24 18:59 +03: security c16267: verify with the Client Secret only (lifecycle webhooks, webhooks-1 doc), HS256 only;
+  // verify with the Client Secret only (lifecycle webhooks, webhooks-1 doc), HS256 only;
   // the account to purge must be the VERIFIED token's accountId and equal data.account_id; client session tokens
-  // (dat claim) are refused, so a user of account A cannot purge account B. job 120
+  // (dat claim) are refused, so a user of account A cannot purge account B
   const secret = getSecret('MONDAY_CLIENT_SECRET');
   if (!token || !secret) {
     res.status(401).json({ error: 'missing-token' });
     return;
   }
-  // 2026-11-24 23:00 +03: live uninstall test 22:55 got 403: monday's lifecycle JWT wraps its claims in dat
-  // ({ dat: { account_id, user_id, client_id, ... } }), not a top-level accountId. Bind to dat.account_id. job 120
+  // monday's lifecycle JWT wraps its claims in dat
+  // ({ dat: { account_id, user_id, client_id, ... } }), not a top-level accountId. Bind to dat.account_id
   let claims: { accountId?: unknown; dat?: { account_id?: unknown } };
   try {
     claims = jwt.verify(token, secret, { algorithms: ['HS256'] }) as { accountId?: unknown; dat?: { account_id?: unknown } };

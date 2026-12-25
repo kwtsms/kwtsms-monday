@@ -3,9 +3,9 @@ import { KwtSenderId, KwtCoverageEntry, KwtSendRequest, KwtSendResponse } from '
 
 const API_BASE = process.env.KWTSMS_API_BASE ?? 'https://www.kwtsms.com/API';
 
-// 2026-11-05 15:06 +03: integration name and version on every kwtSMS call (no personal data), so kwtSMS can
+// integration name and version on every kwtSMS call (no personal data), so kwtSMS can
 // count accounts per integration. Version read from package.json at runtime (src/core and
-// dist/core both sit two levels below it; rootDir src rules out a JSON import), #939.
+// dist/core both sit two levels below it; rootDir src rules out a JSON import)
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { version } = require('../../package.json') as { version: string };
 export const USER_AGENT = `kwtsms-monday/${version}`;
@@ -15,15 +15,30 @@ interface AuthCreds {
   password: string;
 }
 
-async function post<T>(path: string, body: Record<string, unknown>): Promise<T> {
+/** The send may or may not have reached kwtSMS: neither sent nor safe to repeat. */
+export class UnconfirmedSendError extends Error {
+  constructor() {
+    super('The send could not be confirmed. Check the SMS log or your kwtSMS account before sending again.');
+    this.name = 'UnconfirmedSendError';
+  }
+}
+
+// Errors raised before a connection exists: nothing can have been sent.
+const NOT_CONNECTED = ['ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED', 'ENETUNREACH', 'EHOSTUNREACH', 'UND_ERR_CONNECT_TIMEOUT'];
+
+async function post<T>(path: string, body: Record<string, unknown>, onStatus?: (status: number) => void): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     method: 'POST',
-    // 2026-11-05 15:06 +03: User-Agent identifies the integration, #939.
+    // User-Agent identifies the integration
     headers: { 'Content-Type': 'application/json', 'User-Agent': USER_AGENT },
     body: JSON.stringify(body),
+    // A followed 307/308 would post the login and the message again
+    redirect: 'manual',
   });
-  // 2026-11-12 20:02 +03: kwtSMS answers errors with HTTP 4xx plus a JSON body (ERR003 = 403). Return that body so
-  // callers see result ERROR + the ERR code; throw only when the body is not kwtSMS JSON. monday-errbody (#1297 test).
+  if (res.status >= 300 && res.status < 400) throw new Error(`kwtSMS ${path} HTTP ${res.status}`);
+  // kwtSMS answers errors with HTTP 4xx plus a JSON body (ERR003 = 403). Return that body so
+  // callers see result ERROR + the ERR code; throw only when the body is not kwtSMS JSON
+  onStatus?.(res.status);
   const text = await res.text();
   let parsed: unknown;
   try {
@@ -114,9 +129,19 @@ export class KwtSmsClient {
       payload['test'] = String(test);
     }
 
-    const raw = await post<Record<string, unknown>>('/send/', payload);
+    let raw: Record<string, unknown>;
+    let status = 0;
+    try {
+      raw = await post<Record<string, unknown>>('/send/', payload, (s) => { status = s; });
+    } catch (err) {
+      const cause = (err as { cause?: { code?: string } })?.cause?.code ?? '';
+      if (NOT_CONNECTED.includes(cause)) throw err;
+      throw new UnconfirmedSendError();
+    }
+    const refused = raw['result'] === 'ERROR' && /^ERR\d{3}$/.test(String(raw['code']));
+    if (!refused && !(raw['result'] === 'OK' && status < 300)) throw new UnconfirmedSendError();
     return {
-      result: (raw['result'] as 'OK' | 'ERROR') ?? 'ERROR',
+      result: raw['result'] as 'OK' | 'ERROR',
       // API uses hyphenated "msg-id"; map to our camelCase msgId
       msgId: (raw['msg-id'] ?? raw['msgId'] ?? raw['msg_id']) as string | undefined,
       // API uses "code" for error codes (e.g., "ERR011"); map to our errorCode

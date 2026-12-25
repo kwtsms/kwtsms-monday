@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api, monday } from '../../api/client';
+import { adminErrorText } from '../../utils/adminText';
 
 interface MondayUser {
   id: string;
@@ -9,6 +10,7 @@ interface MondayUser {
 
 export default function Notifications() {
   const [s, setS] = useState<any>(null);
+  const [err, setErr] = useState('');
   const [users, setUsers] = useState<MondayUser[]>([]);
 
   useEffect(() => {
@@ -19,7 +21,7 @@ export default function Notifications() {
         const list = (r?.data?.users ?? []).map((u: any) => ({
           id: String(u.id),
           name: u.name,
-          is_admin: u.kind === 'admin', // 2026-12-01 10:10 +03: is_admin is removed from the monday API, use kind. #1569 job 192
+          is_admin: u.kind === 'admin', // is_admin is removed from the monday API, use kind
         }));
         setUsers(list);
       } catch {
@@ -29,8 +31,13 @@ export default function Notifications() {
   }, []);
 
   async function update(patch: any) {
-    await api('/api/settings', { method: 'PUT', body: JSON.stringify(patch) });
-    setS({ ...s, ...patch });
+    setErr('');
+    try {
+      await api('/api/settings', { method: 'PUT', body: JSON.stringify(patch) });
+      setS((cur: any) => ({ ...cur, ...patch }));
+    } catch (e) {
+      setErr(adminErrorText(e) ?? 'Not saved: ' + String(e));
+    }
   }
 
   function toggleUser(userId: string) {
@@ -55,7 +62,7 @@ export default function Notifications() {
         <div className="kwt-field">
           <label className="kwt-label">Notify these users</label>
           {users.length === 0 ? (
-            <div className="kwt-hint">Loading workspace users…</div>
+            <div className="kwt-hint">Loading workspace users...</div>
           ) : (
             <div style={{ maxHeight: 200, overflow: 'auto', border: '1px solid var(--c-border)', borderRadius: 'var(--r-md)', padding: 8 }}>
               {users.map((u) => (
@@ -103,6 +110,7 @@ export default function Notifications() {
             &nbsp;Gateway offline alert
           </label>
         </div>
+        {err && <div className="kwt-alert kwt-alert--danger kwt-mt-3">{err}</div>}
       </div>
     </div>
   );
