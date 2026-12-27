@@ -7,7 +7,7 @@ import { ITEM_CORE_FIELDS, buildItemBag, fetchMe } from '../../utils/templateCon
 import NewTemplateButton from '../../components/NewTemplateButton';
 import PlaceholdersHelp from '../../components/PlaceholdersHelp';
 
-const monday = mondaySdk();
+const monday = mondaySdk({ apiVersion: '2026-10' });
 
 interface ItemData {
   id: string;

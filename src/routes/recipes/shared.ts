@@ -4,6 +4,7 @@ import { listTemplates } from '../../storage/template-store';
 import { send } from '../../core/send-pipeline';
 import { claimAction } from '../../storage/dedup-store';
 import initMondayClient from 'monday-sdk-js';
+import { MONDAY_API_VERSION } from '../../core/admin-check';
 
 // Mirror of client buildItemBag: flatten nested scalars so {item.board_name}
 // etc. resolve via the generic template-engine lookup.
@@ -107,7 +108,7 @@ export async function runRecipe(
     ?? payload?.token
     ?? (req.headers.authorization ?? '').replace(/^Bearer\s+/, '');
   console.log('runRecipe:token-source', shortLivedToken === (req.headers.authorization ?? '').replace(/^Bearer\s+/, '') ? 'auth-header-fallback' : 'shortLivedToken');
-  const m = initMondayClient();
+  const m = initMondayClient({ apiVersion: MONDAY_API_VERSION });
   m.setToken(shortLivedToken);
 
   const q = `query($id:[ID!]) {

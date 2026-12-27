@@ -7,7 +7,7 @@
 // value.
 import mondaySdk from 'monday-sdk-js';
 
-const monday = mondaySdk();
+const monday = mondaySdk({ apiVersion: '2026-10' });
 
 export interface PhoneSource {
   id: string;

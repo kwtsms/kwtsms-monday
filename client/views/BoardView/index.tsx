@@ -8,7 +8,7 @@ import { fetchMe } from '../../utils/templateContext';
 import NewTemplateButton from '../../components/NewTemplateButton';
 import PlaceholdersHelp from '../../components/PlaceholdersHelp';
 
-const monday = mondaySdk();
+const monday = mondaySdk({ apiVersion: '2026-10' });
 
 interface Log {
   logId: string;

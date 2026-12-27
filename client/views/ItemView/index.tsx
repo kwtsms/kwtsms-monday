@@ -5,7 +5,7 @@ import Composer from './Composer';
 import { buildSingleItemSources, PhoneSource } from '../../utils/phoneSources';
 import { ITEM_CORE_FIELDS, buildItemBag } from '../../utils/templateContext';
 
-const monday = mondaySdk();
+const monday = mondaySdk({ apiVersion: '2026-10' });
 
 interface ItemData {
   id: string;

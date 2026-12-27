@@ -1,4 +1,5 @@
 import initMondayClient from 'monday-sdk-js';
+import { MONDAY_API_VERSION } from './admin-check';
 
 interface WritebackCtx {
   mondayAccessToken: string;
@@ -10,7 +11,7 @@ interface WritebackCtx {
 
 export async function writeStatus(ctx: WritebackCtx): Promise<void> {
   if (!ctx.itemId || !ctx.statusColumnId) return;
-  const m = initMondayClient();
+  const m = initMondayClient({ apiVersion: MONDAY_API_VERSION });
   m.setToken(ctx.mondayAccessToken);
   const query = `
     mutation($boardId: ID!, $itemId: ID!, $columnId: String!, $value: JSON!) {
