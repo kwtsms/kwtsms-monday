@@ -4,6 +4,7 @@ import { send, SendTarget } from '../../core/send-pipeline';
 // message and phone-list limits
 import { checkMessage, checkTargets } from '../../core/limits';
 import initMondayClient from 'monday-sdk-js';
+import { MONDAY_API_VERSION } from '../../core/admin-check';
 
 const router = Router();
 
@@ -27,7 +28,7 @@ router.post('/', mondayAuth, async (req: AuthedRequest, res) => {
     senderIdOverride,
     mondayAccessToken: mondayToken,
     postBell: async (users, text) => {
-      const m = initMondayClient();
+      const m = initMondayClient({ apiVersion: MONDAY_API_VERSION });
       m.setToken(mondayToken);
       const q = `mutation($userId: ID!, $text: String!, $target: ID!, $targetType: NotificationTargetType!) {
         create_notification(user_id: $userId, text: $text, target_id: $target, target_type: $targetType) { id }

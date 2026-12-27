@@ -4,7 +4,7 @@
 // always stringify cleanly.
 import mondaySdk from 'monday-sdk-js';
 
-const monday = mondaySdk();
+const monday = mondaySdk({ apiVersion: '2026-10' });
 
 // Monday user scalar fields worth exposing. The `me` query is blocked in some
 // iframe surface contexts, so we fetch via users(ids:[<id from context>])

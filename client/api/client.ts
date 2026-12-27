@@ -1,6 +1,6 @@
 import mondaySdk from 'monday-sdk-js';
 
-export const monday = mondaySdk();
+export const monday = mondaySdk({ apiVersion: '2026-10' });
 
 async function authHeader(): Promise<Record<string, string>> {
   const token = (await monday.get('sessionToken')).data as string;
