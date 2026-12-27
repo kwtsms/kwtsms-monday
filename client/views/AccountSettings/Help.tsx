@@ -1,4 +1,5 @@
 import React from 'react';
+import { version } from '../../../package.json';
 
 export default function Help() {
   return (
@@ -11,7 +12,7 @@ export default function Help() {
         </li>
         <li>
           <b>Sender ID registration</b><br />
-          <a href="https://www.kwtsms.com/sender-id-help.html" target="_blank" rel="noreferrer">kwtsms.com/sender-id-help</a>
+          <a href="https://www.kwtsms.com/sender-id-help.html" target="_blank" rel="noreferrer">www.kwtsms.com/sender-id-help.html</a>
         </li>
         <li>
           <b>Support</b><br />
@@ -19,8 +20,7 @@ export default function Help() {
         </li>
       </ul>
       <div style={{ marginTop: 'var(--s-5)', paddingTop: 'var(--s-3)', borderTop: '1px solid var(--c-border)', color: 'var(--c-ink-500)', fontSize: 12 }}>
-        Version: v14<br />
-        Released: 2026-04-16
+        Version: {version}
       </div>
     </div>
   );

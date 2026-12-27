@@ -47,7 +47,7 @@ export default function PlaceholdersHelp() {
         aria-label="Show available placeholders"
         title="Show available placeholders"
         style={{
-          width: 18, height: 18, borderRadius: '50%', /* 2026-12-06 09:18 +03: tokens, #2225 */ border: '1px solid var(--c-ctl-border)',
+          width: 18, height: 18, borderRadius: '50%', border: '1px solid var(--c-ctl-border)',
           background: 'var(--c-surface)', color: 'var(--c-ink-600)', fontSize: 11, fontWeight: 700,
           cursor: 'pointer', padding: 0, lineHeight: '16px',
         }}
@@ -58,7 +58,7 @@ export default function PlaceholdersHelp() {
         <div
           style={{
             position: 'absolute', top: 24, left: 0, zIndex: 50,
-            /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-surface)', border: '1px solid var(--c-border)', borderRadius: 8,
+            background: 'var(--c-surface)', border: '1px solid var(--c-border)', borderRadius: 8,
             boxShadow: 'var(--shadow-pop)',
             padding: '10px 12px', width: 280, fontSize: 12,
           }}
@@ -69,7 +69,7 @@ export default function PlaceholdersHelp() {
               <code
                 key={p.token}
                 style={{
-                  /* 2026-12-06 09:18 +03: tokens, #2225 */ background: 'var(--c-code-bg)', border: '1px solid var(--c-border)', borderRadius: 4,
+                  background: 'var(--c-code-bg)', border: '1px solid var(--c-border)', borderRadius: 4,
                   padding: '1px 6px', fontSize: 11, fontFamily: 'SF Mono, Menlo, Consolas, monospace',
                   color: 'var(--c-ink-900)',
                 }}

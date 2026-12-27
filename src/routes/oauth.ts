@@ -1,13 +1,13 @@
 import { Router } from 'express';
 import { getSecret, getEnv } from '../core/monday-env';
-// 2026-12-01 10:10 +03: the callback now checks state, exchanges the code, proves the authorizer is an account admin and
-// stores the token for the admin check (core/admin-check). Before: the token was thrown away. #1569 job 192
+// the callback now checks state, exchanges the code, proves the authorizer is an account admin and
+// stores the token for the admin check (core/admin-check)
 import { consumeNonce, setOauth } from '../storage/oauth-store';
 import { MONDAY_API_URL, MONDAY_API_VERSION, TOKEN_URL, clearAdminCache } from '../core/admin-check';
 
 const router = Router();
 
-// 2026-12-01 21:05 +03: page shown after a good authorization (English and Arabic, no outside assets). #1569 c22796
+// page shown after a good authorization (English and Arabic, no outside assets)
 const DONE_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kwtSMS authorized</title></head>
 <body style="font-family:system-ui,sans-serif;background:#fff;color:#1b2330;max-width:520px;margin:60px auto;padding:0 20px;line-height:1.6">
 <h1 style="font-size:20px">Done. kwtSMS is authorized.</h1>
@@ -49,9 +49,9 @@ router.get('/callback', async (req, res) => {
       res.status(502).send('token exchange failed');
       return;
     }
-    // 2026-12-01 16:18 +03: was `me { id kind account { id } }`, which needs me:read + account:read; live v21 grants only
+    // was `me { id kind account { id } }`, which needs me:read + account:read; live v21 grants only
     // boards:read/write, notifications:write, users:read (Developer Center, scopes locked). users(ids) needs users:read only.
-    // The new token sees only its own account's users, so a token from another account returns no user (403). #1569 job 192
+    // The new token sees only its own account's users, so a token from another account returns no user (403)
     const uRes = await fetch(MONDAY_API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: tok.access_token, 'API-Version': MONDAY_API_VERSION },
@@ -76,9 +76,8 @@ router.get('/callback', async (req, res) => {
       at: Date.now(),
     });
     clearAdminCache(nonce.accountId);
-    // 2026-12-01 21:05 +03: was res.redirect('/views/account-settings'); outside monday that view has no session token and
+    // was res.redirect('/views/account-settings'); outside monday that view has no session token and
     // showed "invalid-token". Now a plain done page that closes itself; the settings tab's "Check again" picks up the change.
-    // Manager #968 c22796, tasks.json monday-callback-page. #1569
     res.set('Cache-Control', 'no-store').type('html').send(DONE_PAGE);
   } catch {
     res.status(500).send('authorization failed');

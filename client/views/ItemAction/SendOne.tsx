@@ -155,7 +155,7 @@ export default function SendOne() {
     }
   }
 
-  if (!ctx) return <div className="kwt-loading">Loading…</div>;
+  if (!ctx) return <div className="kwt-loading">Loading...</div>;
 
   const smsCount = countSms(body);
   const hasItemSources = (item?.phoneSources.length ?? 0) > 0;
@@ -201,7 +201,7 @@ export default function SendOne() {
           >
             {item!.phoneSources.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.label} — {s.value}
+                {s.label}: {s.value}
               </option>
             ))}
           </select>
@@ -210,7 +210,7 @@ export default function SendOne() {
             className="kwt-input"
             value={customPhone}
             onChange={(e) => setCustomPhone(e.target.value)}
-            placeholder="+965…"
+            placeholder="965XXXXXXXX"
           />
         )}
         {!hasItemSources && item && (
@@ -258,7 +258,7 @@ export default function SendOne() {
       </div>
 
       <button className="kwt-btn kwt-btn--primary" onClick={doSend} disabled={!resolvedPhone || !body || sending}>
-        {sending ? 'Sending…' : 'Send SMS'}
+        {sending ? 'Sending...' : 'Send SMS'}
       </button>
       {msg && <div className="kwt-alert kwt-mt-3">{msg}</div>}
     </div>

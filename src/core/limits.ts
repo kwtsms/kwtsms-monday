@@ -1,7 +1,5 @@
 /*
 FILE:      src/core/limits.ts
-CREATED:   2026-11-24 18:37 +03
-TASK:      job 120 monday review board (F7)
 AUTHOR:    M Alhassoun
 WHAT:      Server-side input limits and checks: message, template, phone list, admin-only writes.
 WHY:       the server trusted the client; oversized or non-admin writes were accepted.
@@ -36,5 +34,5 @@ export function checkTargets(targets: unknown): string | null {
   return null;
 }
 
-// 2026-12-01 10:10 +03: requireAdmin moved to core/admin-check (real check via the monday API, was fail-open). #1569 job 192
+// requireAdmin lives in core/admin-check
 export { requireAdmin, requireAdminFresh } from './admin-check';

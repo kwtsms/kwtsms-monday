@@ -14,13 +14,13 @@ export interface MondayContext {
   accountId: string;
   userId: string;
   backToUrl?: string;
-  // 2026-11-24 18:37 +03: F7 role flags, only set when the token carries them. Job 120.
+  // role flags, only set when the token carries them
   isAdmin?: boolean;
   isViewOnly?: boolean;
   isGuest?: boolean;
-  // 2026-12-01 10:07 +03: set when the token was signed with the Signing Secret (recipe calls); never admin-capable. #1569 job 192
+  // set when the token was signed with the Signing Secret (recipe calls); never admin-capable
   viaSigningSecret?: boolean;
-  // 2026-11-19 22:17 +03: recipe JWTs carry the monday API token here (docs: integration-authorization); it was dropped, so runRecipe fell back to the signature JWT and every item lookup failed, #1569
+  // recipe JWTs carry the monday API token here (docs: integration-authorization); it was dropped, so runRecipe fell back to the signature JWT and every item lookup failed
   shortLivedToken?: string;
 }
 
@@ -28,7 +28,7 @@ export interface AuthedRequest extends Request {
   monday?: MondayContext;
 }
 
-// 2026-11-24 18:37 +03: F7 read optional role claims (dat.is_admin etc., or camelCase). Job 120.
+// read optional role claims (dat.is_admin etc., or camelCase)
 function roles(p: Record<string, any>): { isAdmin?: boolean; isViewOnly?: boolean; isGuest?: boolean } {
   const d = p.dat ?? {};
   const pick = (a: string, b: string) => {
@@ -79,7 +79,7 @@ export function mondayAuth(req: AuthedRequest, res: Response, next: NextFunction
       backToUrl: (payload as any).backToUrl,
       ...roles(payload),
       viaSigningSecret: true,
-      shortLivedToken: (payload as { shortLivedToken?: string }).shortLivedToken, // 2026-11-19 22:17 +03: keep the recipe API token, #1569
+      shortLivedToken: (payload as { shortLivedToken?: string }).shortLivedToken, // keep the recipe API token
     };
     runWithToken(token, () => next());
     return;

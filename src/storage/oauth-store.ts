@@ -1,7 +1,5 @@
 /*
 FILE:      src/storage/oauth-store.ts
-CREATED:   2026-12-01 10:06 +03
-TASK:      #1569 job 192
 AUTHOR:    M Alhassoun
 WHAT:      Stores the account's monday OAuth token record and the single-use authorize nonces (SecureStorage).
 WHY:       the admin check calls the monday API with an OAuth token; sessions tokens cannot. The nonce binds the
@@ -38,7 +36,7 @@ export async function deleteOauth(a: string): Promise<void> {
   if ((await kvGet<unknown>(KT(a))) !== null) await kvDelete(KT(a));
 }
 
-// 2026-12-01 10:06 +03: nonce = 32 hex chars; state on the wire is "<accountId>.<nonce>". #1569 job 192
+// nonce = 32 hex chars; state on the wire is "<accountId>.<nonce>"
 export async function createNonce(accountId: string, userId: string, now: number = Date.now()): Promise<string> {
   const nonce = randomBytes(16).toString('hex');
   const existing = await kvList(NP(accountId));

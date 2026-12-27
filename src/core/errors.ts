@@ -11,6 +11,7 @@ export type FailureReason =
   | 'duplicate'
   | 'zero-balance'
   | 'api-err'
+  | 'unconfirmed'
   | 'unknown';
 
 const MAP: Record<FailureReason, string> = {
@@ -26,6 +27,7 @@ const MAP: Record<FailureReason, string> = {
   duplicate: 'Skipped: duplicate',
   'zero-balance': 'Skipped: insufficient balance',
   'api-err': 'Failed: internal error',
+  unconfirmed: 'Failed: not confirmed, check SMS log',
   unknown: 'Failed: internal error',
 };
 

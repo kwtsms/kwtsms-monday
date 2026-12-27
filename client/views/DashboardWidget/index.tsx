@@ -20,7 +20,7 @@ export default function DashboardWidget() {
     return () => clearInterval(t);
   }, []);
   if (err) return <div className="kwt-widget"><div className="kwt-alert kwt-alert--danger">Stats error: {err}</div></div>;
-  if (!data) return <div className="kwt-widget"><div className="kwt-loading">Loading…</div></div>;
+  if (!data) return <div className="kwt-widget"><div className="kwt-loading">Loading...</div></div>;
   return (
     <div className="kwt-widget">
       <StatCards balance={data.balance} todaySent={data.todaySent} monthSent={data.monthSent} failureRate={data.failureRate} />

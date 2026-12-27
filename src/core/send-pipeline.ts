@@ -10,7 +10,7 @@ import { writeStatus } from './writeback';
 import { saveLog } from '../storage/log-store';
 import { getConfig, setConfig } from '../storage/config-store';
 import { getKwtCreds } from '../storage/secret-store';
-import { KwtSmsClient } from './kwtsms-client';
+import { KwtSmsClient, UnconfirmedSendError } from './kwtsms-client';
 import { LogEntry } from '../types/log';
 
 export interface SendTarget {
@@ -273,15 +273,26 @@ export async function send(
           await maybeNotify(options.accountId, 'gateway-offline', options.postBell);
         }
         result.failed++;
-        const label = shouldTrip ? statusForReason('gateway-offline') : statusForReason('unknown');
-        result.results.push({ to: r.to, status: label, error: String(err) });
+        // An unconfirmed send may have gone out, so it is never labelled as skipped
+        const unconfirmed = err instanceof UnconfirmedSendError;
+        const reason = unconfirmed ? 'unconfirmed' : shouldTrip ? 'gateway-offline' : 'unknown';
+        const label = statusForReason(reason);
+        const errorMsg = unconfirmed ? err.message : String(err);
+        result.results.push({ to: r.to, status: label, error: errorMsg });
         await recordLog(options.accountId, {
           source: options.source, to: r.to, body: r.body, senderId, testMode,
-          status: shouldTrip ? 'Skipped' : 'Failed',
-          statusReason: shouldTrip ? 'gateway-offline' : 'unknown',
-          errorMsg: String(err),
+          status: reason === 'gateway-offline' ? 'Skipped' : 'Failed',
+          statusReason: reason,
+          errorMsg,
           itemId: r.t.itemId, boardId: r.t.boardId, recipeInstanceId: options.recipeInstanceId,
         }, null);
+        if (unconfirmed && r.t.itemId && r.t.statusColumnId) {
+          await writeStatus({
+            mondayAccessToken: options.mondayAccessToken,
+            boardId: r.t.boardId!, itemId: r.t.itemId!,
+            statusColumnId: r.t.statusColumnId, value: label,
+          }).catch(() => void 0);
+        }
       }
     }
   }

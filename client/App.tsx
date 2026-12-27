@@ -34,7 +34,7 @@ export default function App() {
   const path = window.location.pathname;
   const isReadOnly = path.startsWith('/views/dashboard-widget');
 
-  if (viewOnly === null) return <div className="kwt-loading">Loading…</div>;
+  if (viewOnly === null) return <div className="kwt-loading">Loading...</div>;
   if (viewOnly && !isReadOnly) return <ViewerBlock />;
 
   if (path.startsWith('/views/item-view')) return <ItemView />;

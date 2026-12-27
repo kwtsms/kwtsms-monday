@@ -1,7 +1,5 @@
 /*
 FILE:      src/core/admin-check.ts
-CREATED:   2026-12-01 10:10 +03
-TASK:      #1569 job 192
 AUTHOR:    M Alhassoun
 WHAT:      Real account-admin check for settings writes: asks monday (users { kind }) with the account's stored OAuth token.
 WHY:       the session token carries only account_id and user_id, so the old requireAdmin failed open.
@@ -20,7 +18,7 @@ import { getOauth, setOauth, deleteOauth } from '../storage/oauth-store';
 import { getSecret, getEnv } from './monday-env';
 
 export const MONDAY_API_URL = 'https://api.monday.com/v2';
-export const MONDAY_API_VERSION = '2026-10'; // 2026-12-01 10:10 +03: pinned; users { kind } replaces deprecated is_admin. #1569 job 192
+export const MONDAY_API_VERSION = '2026-10'; // pinned; users { kind } replaces deprecated is_admin
 export const TOKEN_URL = 'https://auth.monday.com/oauth2/token';
 const TIMEOUT_MS = 5000;
 const POS_TTL = 60_000;

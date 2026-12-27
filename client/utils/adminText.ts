@@ -1,7 +1,5 @@
 /*
 FILE:      client/utils/adminText.ts
-CREATED:   2026-12-01 10:10 +03
-TASK:      #1569 job 192
 AUTHOR:    M Alhassoun
 WHAT:      English and Arabic texts for the admin check (read-only banner, Authorize, the two 403 codes, 503).
 WHY:       non-admins and not-yet-authorized accounts must see a plain reason, not "HTTP 403".

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../../api/client';
+import { statusLabel } from '../../utils/statusLabel';
 
 function statusPill(status: string) {
   if (status.startsWith('Delivered')) return 'kwt-pill kwt-pill--success';
@@ -34,7 +35,7 @@ export default function History({ itemId }: { itemId: string }) {
             <div key={r.logId} style={{ padding: '8px 12px', background: 'var(--c-surface-alt)', borderRadius: 8, border: '1px solid var(--c-border)' }}>
               <div className="kwt-row kwt-row--between">
                 <span style={{ fontSize: 12, color: 'var(--c-ink-500)' }}>{new Date(r.timestamp).toLocaleString()}</span>
-                <span className={statusPill(r.status)}>{r.status}</span>
+                <span className={statusPill(r.status)}>{statusLabel(r.status, r.testMode)}</span>
               </div>
               {(r.statusReason || r.errorCode) && (
                 <div style={{ fontSize: 11, color: 'var(--c-ink-500)', marginTop: 2, fontStyle: 'italic' }}>
@@ -45,7 +46,7 @@ export default function History({ itemId }: { itemId: string }) {
                 to {r.to} · via {r.senderId}
               </div>
               <div style={{ fontSize: 13, marginTop: 4 }} title={r.body}>
-                {r.body.slice(0, 120)}{r.body.length > 120 ? '…' : ''}
+                {r.body.slice(0, 120)}{r.body.length > 120 ? '...' : ''}
               </div>
             </div>
           ))}
