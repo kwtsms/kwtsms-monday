@@ -5,15 +5,14 @@
 
 # kwtSMS for monday.com
 
-[![monday marketplace](https://img.shields.io/badge/monday.com-marketplace-0073ea?logo=monday&logoColor=fff)](https://monday.com/marketplace)
-[![Node.js](https://img.shields.io/badge/node-20.x-339933?logo=node.js&logoColor=fff)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/node-22.x-339933?logo=node.js&logoColor=fff)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=fff)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=000)](https://react.dev/)
 [![Express](https://img.shields.io/badge/Express-4-000?logo=express&logoColor=fff)](https://expressjs.com/)
 [![Jest](https://img.shields.io/badge/tests-jest-c21325?logo=jest&logoColor=fff)](https://jestjs.io/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-A free monday.com marketplace app that sends one-way SMS through the kwtSMS gateway. Built for GCC customers who keep contacts on monday boards and want to text them without bouncing to a separate tool.
+A free app for monday.com that sends one-way SMS through the kwtSMS gateway. Built for GCC customers who keep contacts on monday boards and want to text them without bouncing to a separate tool.
 
 All kwtSMS integrations: [kwtsms.com/integrations](https://www.kwtsms.com/integrations/)
 
@@ -38,7 +37,7 @@ All kwtSMS integrations: [kwtsms.com/integrations](https://www.kwtsms.com/integr
 
 ## Architecture
 
-- **Runtime**: hosted on monday-code (Cloud Run). Node 20, Express 4, React 18 + Vibe.
+- **Runtime**: hosted on monday-code (Cloud Run). Node 22, Express 4, React 18 + Vibe.
 - **Storage**: `SecureStorage` from `@mondaycom/apps-sdk` for credentials, config, templates, logs, and dedup indexes. Module-level in-process cache (10-60s TTL) fronts every read to keep the warm path fast.
 - **Cold-start mitigation**: Express awaits `SecureStorage` GCP-identity warmup before opening the port; a 2-minute keep-alive refreshes the auth token before its 3-minute TTL; a `/api/prewarm` GET endpoint is hit by every iframe on mount so POSTs (non-idempotent) never race a cold instance.
 - **Phone normalisation**: GCC-aware with `libphonenumber-js`: accepts bare national, `00`-prefixed, `+`-prefixed, Arabic-Indic and Persian digits, leading zero trim, first-valid-match fallback across coverage countries.
