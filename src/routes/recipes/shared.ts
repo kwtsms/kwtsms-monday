@@ -5,6 +5,7 @@ import { send } from '../../core/send-pipeline';
 import { claimAction } from '../../storage/dedup-store';
 import initMondayClient from 'monday-sdk-js';
 import { MONDAY_API_VERSION } from '../../core/admin-check';
+import { postBell } from '../../core/bell';
 
 // Mirror of client buildItemBag: flatten nested scalars so {item.board_name}
 // etc. resolve via the generic template-engine lookup.
@@ -207,7 +208,7 @@ export async function runRecipe(
       body,
       senderIdOverride: fields.senderIdOverride,
       mondayAccessToken: shortLivedToken,
-      postBell: async () => {},
+      postBell: (users, text) => postBell(shortLivedToken || null, String(item.board?.id ?? boardId), users, text),
     },
   );
   console.log('runRecipe: send() completed for item', itemId);

@@ -3,8 +3,8 @@ import { mondayAuth, AuthedRequest } from '../../middleware/monday-jwt';
 import { send, SendTarget } from '../../core/send-pipeline';
 // message and phone-list limits
 import { checkMessage, checkTargets } from '../../core/limits';
-import initMondayClient from 'monday-sdk-js';
-import { MONDAY_API_VERSION } from '../../core/admin-check';
+import { usableToken } from '../../core/admin-check';
+import { postBell } from '../../core/bell';
 
 const router = Router();
 
@@ -27,23 +27,14 @@ router.post('/', mondayAuth, async (req: AuthedRequest, res) => {
     body,
     senderIdOverride,
     mondayAccessToken: mondayToken,
-    postBell: async (users, text) => {
-      const m = initMondayClient({ apiVersion: MONDAY_API_VERSION });
-      m.setToken(mondayToken);
-      const q = `mutation($userId: ID!, $text: String!, $target: ID!, $targetType: NotificationTargetType!) {
-        create_notification(user_id: $userId, text: $text, target_id: $target, target_type: $targetType) { id }
-      }`;
-      for (const u of users) {
-        await m.api(q, {
-          variables: {
-            userId: u,
-            text,
-            target: req.monday!.accountId,
-            targetType: 'Post',
-          },
-        }).catch(() => void 0);
-      }
-    },
+    // a session token is not an API token, so the bell uses the account's stored token
+    postBell: async (users, text) =>
+      postBell(
+        await usableToken(req.monday!.accountId).catch(() => null),
+        String(targets.find((t) => t.boardId)?.boardId ?? ''),
+        users,
+        text,
+      ),
   });
   res.json(result);
 });

@@ -46,7 +46,7 @@ function withTimeout(): AbortSignal {
 }
 
 /** Returns a usable access token, refreshing when expired. Null = no usable token. Throws Unavailable on outage. */
-async function usableToken(a: string): Promise<string | null> {
+export async function usableToken(a: string): Promise<string | null> {
   const rec = await getOauth(a);
   if (!rec || !rec.token) return null;
   if (!rec.exp || rec.exp - 30_000 > Date.now()) return rec.token;
