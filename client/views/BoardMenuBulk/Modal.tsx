@@ -62,10 +62,13 @@ function extractItemIds(ctx: any): string[] {
   return [];
 }
 
+// items(ids) returns 25 items by default and 100 at most, so a large selection is read in parts
+const ITEMS_PER_QUERY = 100;
+
 async function fetchItems(ids: string[]): Promise<Item[]> {
   if (ids.length === 0) return [];
   const q = `query($ids:[ID!]) {
-    items(ids:$ids) {
+    items(ids:$ids, limit:${ITEMS_PER_QUERY}) {
       ${ITEM_CORE_FIELDS}
       column_values {
         id
@@ -77,8 +80,12 @@ async function fetchItems(ids: string[]): Promise<Item[]> {
       }
     }
   }`;
-  const r: any = await monday.api(q, { variables: { ids } });
-  const items = r?.data?.items ?? [];
+  const items: any[] = [];
+  for (let i = 0; i < ids.length; i += ITEMS_PER_QUERY) {
+    const r: any = await monday.api(q, { variables: { ids: ids.slice(i, i + ITEMS_PER_QUERY) } });
+    if (!Array.isArray(r?.data?.items)) throw new Error('monday.com did not return the items');
+    items.push(...r.data.items);
+  }
   return items.map((it: any) => {
     const cols: Record<string, string> = {};
     for (const cv of it.column_values ?? []) {

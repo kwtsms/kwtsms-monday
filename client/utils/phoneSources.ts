@@ -42,11 +42,13 @@ async function fetchUsersPhones(
   ids: string[],
 ): Promise<Record<string, { name: string; phone: string }>> {
   if (ids.length === 0) return {};
-  const q = `query($ids:[ID!]) { users(ids:$ids) { id name phone } }`;
-  const r: any = await monday.api(q, { variables: { ids } });
+  const q = `query($ids:[ID!]) { users(ids:$ids, limit:100) { id name phone } }`;
   const out: Record<string, { name: string; phone: string }> = {};
-  for (const u of r?.data?.users ?? []) {
-    out[String(u.id)] = { name: u.name ?? '', phone: u.phone ?? '' };
+  for (let i = 0; i < ids.length; i += 100) {
+    const r: any = await monday.api(q, { variables: { ids: ids.slice(i, i + 100) } });
+    for (const u of r?.data?.users ?? []) {
+      out[String(u.id)] = { name: u.name ?? '', phone: u.phone ?? '' };
+    }
   }
   return out;
 }

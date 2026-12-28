@@ -7,6 +7,10 @@ export default function Help() {
       <h2>Help</h2>
       <ul className="kwt-help-list">
         <li>
+          <b>How to use kwtSMS in monday.com</b><br />
+          <a href="https://www.kwtsms.com/monday-guide.html" target="_blank" rel="noreferrer">www.kwtsms.com/monday-guide.html</a>
+        </li>
+        <li>
           <b>Sign up for a kwtSMS account</b><br />
           <a href="https://www.kwtsms.com/signup" target="_blank" rel="noreferrer">kwtsms.com/signup</a>
         </li>
