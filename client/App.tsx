@@ -5,6 +5,7 @@ import DashboardWidget from './views/DashboardWidget';
 import BoardMenuBulk from './views/BoardMenuBulk/Modal';
 import SendOne from './views/ItemAction/SendOne';
 import BoardView from './views/BoardView';
+import ConnectNotice from './components/ConnectNotice';
 import { isViewOnly, prewarm } from './api/client';
 
 function ViewerBlock() {
@@ -37,10 +38,12 @@ export default function App() {
   if (viewOnly === null) return <div className="kwt-loading">Loading...</div>;
   if (viewOnly && !isReadOnly) return <ViewerBlock />;
 
-  if (path.startsWith('/views/item-view')) return <ItemView />;
-  if (path.startsWith('/views/dashboard-widget')) return <DashboardWidget />;
-  if (path.startsWith('/views/board-view')) return <BoardView />;
-  if (path.startsWith('/actions/board-menu-bulk')) return <BoardMenuBulk />;
-  if (path.startsWith('/actions/item-send-sms')) return <SendOne />;
-  return <AccountSettings />;
+  let view: React.ReactElement;
+  if (path.startsWith('/views/item-view')) view = <ItemView />;
+  else if (isReadOnly) view = <DashboardWidget />;
+  else if (path.startsWith('/views/board-view')) view = <BoardView />;
+  else if (path.startsWith('/actions/board-menu-bulk')) view = <BoardMenuBulk />;
+  else if (path.startsWith('/actions/item-send-sms')) view = <SendOne />;
+  else return <AccountSettings />;
+  return <><ConnectNotice />{view}</>;
 }

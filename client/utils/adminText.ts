@@ -1,7 +1,7 @@
 /*
 FILE:      client/utils/adminText.ts
 AUTHOR:    M Alhassoun
-WHAT:      English and Arabic texts for the admin check (read-only banner, Authorize, the two 403 codes, 503).
+WHAT:      English and Arabic texts for the admin check (read-only banner, Authorize, first-use notice, the two 403 codes, 503).
 WHY:       non-admins and not-yet-authorized accounts must see a plain reason, not "HTTP 403".
 USAGE:     t('readOnly'); adminErrorText(error) returns a text for a known error body, else null; isArabic() for dir.
 DEPENDS:   none (language from the browser; monday passes the user's language to the iframe)
@@ -14,6 +14,12 @@ const TEXTS = {
   ],
   authorize: ['Authorize', 'تفويض'],
   askAdmin: ['Ask your account admin to authorize kwtSMS.', 'اطلب من مدير حسابك تفويض kwtSMS.'],
+  connectTitle: ['Connect your kwtSMS account to send SMS', 'سجل الدخول إلى حساب kwtSMS لإرسال الرسائل'],
+  connectText: [
+    'An account admin opens the kwtSMS workspace view and logs in with the API username and API password.',
+    'يفتح مدير الحساب صفحة kwtSMS في مساحة العمل ويسجل الدخول باسم المستخدم وكلمة السر لبوابة الإرسال.',
+  ],
+  guide: ['How to use kwtSMS in monday.com', 'طريقة استخدام kwtSMS في monday.com'],
   checkAgain: ['Check again', 'تحقق مرة أخرى'],
   'admin-required': ['Only account admins can do this.', 'هذا الإجراء لمدراء الحساب فقط.'],
   'monday-authorize-required': ['An account admin must authorize kwtSMS first.', 'يجب أن يفوّض مدير الحساب kwtSMS أولاً.'],
