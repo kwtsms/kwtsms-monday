@@ -23,7 +23,7 @@ export default function ConnectNotice() {
     <div className="kwt-alert kwt-alert--warn" role="status" dir={ar ? 'rtl' : undefined}>
       <b>{t('connectTitle')}</b>
       <div>{t('connectText')}</div>
-      <a href={`https://www.kwtsms.com/${ar ? 'ar/' : ''}monday-guide.html`} target="_blank" rel="noreferrer">{t('guide')}</a>
+      <a href={`https://www.kwtsms.com/${ar ? 'ar/' : ''}monday-guide.html`} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>{t('guide')}</a>
     </div>
   );
 }
