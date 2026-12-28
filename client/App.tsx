@@ -6,6 +6,7 @@ import BoardMenuBulk from './views/BoardMenuBulk/Modal';
 import SendOne from './views/ItemAction/SendOne';
 import BoardView from './views/BoardView';
 import ConnectNotice from './components/ConnectNotice';
+import Welcome from './components/Welcome';
 import { isViewOnly, prewarm } from './api/client';
 
 function ViewerBlock() {
@@ -40,8 +41,8 @@ export default function App() {
 
   let view: React.ReactElement;
   if (path.startsWith('/views/item-view')) view = <ItemView />;
-  else if (isReadOnly) view = <DashboardWidget />;
-  else if (path.startsWith('/views/board-view')) view = <BoardView />;
+  else if (isReadOnly) return <Welcome><DashboardWidget /></Welcome>;
+  else if (path.startsWith('/views/board-view')) return <Welcome><BoardView /></Welcome>;
   else if (path.startsWith('/actions/board-menu-bulk')) view = <BoardMenuBulk />;
   else if (path.startsWith('/actions/item-send-sms')) view = <SendOne />;
   else return <AccountSettings />;

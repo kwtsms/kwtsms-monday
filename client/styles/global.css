@@ -689,3 +689,13 @@ textarea:focus-visible {
   .kwt-table td:first-child { white-space: nowrap; }
   .kwtsms-anchors { overflow-x: auto; }
 }
+
+/* Welcome page (board view, dashboard widget) */
+.kwt-welcome { max-width: 1040px; margin: 0 auto; padding: var(--s-5) var(--s-4); }
+.kwt-welcome h2 { font-size: 17px; margin: var(--s-4) 0 var(--s-2); }
+.kwt-welcome h3 { font-size: 15px; margin: 0; }
+.kwt-welcome__steps { list-style: none; margin: var(--s-5) 0; padding: 0; display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.kwt-welcome__steps .kwt-card { margin: 0; }
+.kwt-welcome__steps img { display: block; width: 100%; height: auto; border: 1px solid var(--c-border); border-radius: var(--r-md); }
+.kwt-welcome__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+.kwt-welcome__actions a { color: var(--c-accent-ink); }
